@@ -1,0 +1,368 @@
+/* =========================================================
+   Superadmin Design System — shadcn-inspired tokens
+   Brand: Deep Emerald #022c22 / Mist #f8faf9 / Gold #d97706
+   ========================================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] { display: none !important; }
+
+    :root {
+        /* shadcn-style semantic tokens (emerald brand adaptation) */
+        --background: #f8faf9;
+        --foreground: #0b1f19;
+        --card: #ffffff;
+        --card-foreground: #0b1f19;
+        --primary: #064e3b;
+        --primary-foreground: #f8faf9;
+        --secondary: #eef3f0;
+        --secondary-foreground: #064e3b;
+        --muted: #f1f5f3;
+        --muted-foreground: #5c7168;
+        --accent: #fff7ed;
+        --accent-foreground: #9a3412;
+        --destructive: #e11d48;
+        --destructive-foreground: #fff1f2;
+        --success: #059669;
+        --warning: #d97706;
+        --border: #e2e9e5;
+        --input: #d9e2dd;
+        --ring: #10b981;
+        --radius: 0.75rem;
+
+        --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+        --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+        --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+
+    .arabic-text { font-family: 'Amiri', serif; }
+
+    /* Sidebar nav aktif: indikator amber kiri */
+    .nav-item {
+        position: relative;
+        transition: background-color .18s ease, color .18s ease;
+    }
+    .nav-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--warning);
+        opacity: 0;
+        transition: opacity .18s ease;
+    }
+    .nav-item.is-active::before { opacity: 1; }
+    .nav-item.is-active {
+        background: rgba(255,255,255,0.10);
+        color: #fff;
+        font-weight: 700;
+    }
+    .nav-scroll::-webkit-scrollbar { width: 6px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 999px; }
+    .nav-scroll::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+    /* ---- Card (shadcn Card) ---- */
+    .sa-card {
+        @apply bg-white rounded-2xl border shadow-sm;
+        background-color: var(--card);
+        border-color: var(--border);
+    }
+    .sa-card-header {
+        @apply flex items-center justify-between gap-4 px-6 py-5 border-b;
+        border-color: var(--border);
+    }
+    .sa-card-title {
+        @apply text-base font-bold tracking-tight;
+        color: var(--foreground);
+        font-family: var(--font-display);
+    }
+    .sa-card-desc {
+        @apply text-xs mt-0.5;
+        color: var(--muted-foreground);
+    }
+
+    /* ---- Button (shadcn Button variants) ---- */
+    .sa-btn {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-bold transition
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+               disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
+        font-family: var(--font-sans);
+    }
+    .sa-btn-md { @apply h-10 px-5; }
+    .sa-btn-sm { @apply h-8 px-3 text-xs; }
+    .sa-btn-lg { @apply h-11 px-6; }
+    .sa-btn-icon { @apply h-9 w-9 !p-0; }
+
+    .sa-btn-primary {
+        @apply sa-btn sa-btn-md text-white shadow-md;
+        background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    }
+    .sa-btn-primary:hover { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
+    .sa-btn-primary:focus-visible { --tw-ring-color: var(--ring); }
+
+    .sa-btn-outline {
+        @apply sa-btn sa-btn-md border bg-transparent font-semibold;
+        border-color: var(--input);
+        color: var(--foreground);
+    }
+    .sa-btn-outline:hover { background-color: var(--secondary); }
+
+    .sa-btn-ghost {
+        @apply sa-btn sa-btn-md bg-transparent font-semibold;
+        color: var(--muted-foreground);
+    }
+    .sa-btn-ghost:hover { background-color: var(--secondary); color: var(--foreground); }
+
+    .sa-btn-destructive {
+        @apply sa-btn sa-btn-md text-white shadow-md;
+        background-color: var(--destructive);
+    }
+    .sa-btn-destructive:hover { filter: brightness(1.08); }
+
+    /* ---- Input (shadcn Input + @tailwindcss/forms) ---- */
+    .sa-input {
+        @apply w-full h-10 px-3.5 rounded-xl border text-sm font-medium transition
+               focus:outline-none focus:ring-2 focus:ring-offset-0 placeholder:font-normal placeholder:text-gray-300;
+        border-color: var(--input);
+        color: var(--foreground);
+        background-color: var(--card);
+        --tw-ring-color: color-mix(in srgb, var(--ring) 35%, transparent);
+        font-family: var(--font-sans);
+    }
+    .sa-input:focus { border-color: var(--ring); }
+    textarea.sa-input { @apply h-auto py-2.5; }
+    select.sa-input { @apply cursor-pointer; }
+
+    .sa-label {
+        @apply block text-[13px] font-bold mb-1.5;
+        color: var(--foreground);
+    }
+    .sa-label .req { @apply text-rose-500; }
+    .sa-hint { @apply text-[11px] mt-1.5; color: var(--muted-foreground); }
+    .sa-error { @apply text-xs font-semibold mt-1.5 text-rose-600; }
+
+    /* ---- Badge (shadcn Badge variants) ---- */
+    .sa-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold border;
+        font-family: var(--font-sans);
+    }
+    .sa-badge-emerald {
+        @apply sa-badge;
+        background: #ecfdf5; color: #065f46; border-color: #a7f3d0;
+    }
+    .sa-badge-amber {
+        @apply sa-badge;
+        background: #fffbeb; color: #92400e; border-color: #fde68a;
+    }
+    .sa-badge-rose {
+        @apply sa-badge;
+        background: #fff1f2; color: #9f1239; border-color: #fecdd3;
+    }
+    .sa-badge-neutral {
+        @apply sa-badge;
+        background: var(--muted); color: var(--muted-foreground); border-color: var(--border);
+    }
+    .sa-badge-dot {
+        @apply w-1.5 h-1.5 rounded-full inline-block;
+    }
+
+    /* ---- Stat card (dashboard) ---- */
+    .sa-stat {
+        @apply sa-card p-5 transition-shadow duration-200 hover:shadow-[0_8px_24px_-12px_rgba(2,44,34,0.25)];
+    }
+    .sa-stat-label { @apply text-xs font-bold uppercase tracking-wider; color: var(--muted-foreground); }
+    .sa-stat-value {
+        @apply text-3xl font-extrabold tracking-tight mt-1;
+        color: var(--foreground);
+        font-family: var(--font-display);
+    }
+    .sa-stat-icon {
+        @apply w-11 h-11 rounded-xl flex items-center justify-center text-base shrink-0;
+    }
+
+    /* ---- Toolbar halaman (header actions) ---- */
+    .sa-toolbar { @apply flex flex-wrap items-center justify-between gap-3; }
+    .sa-toolbar-desc { @apply text-sm; color: var(--muted-foreground); }
+}
+
+/* =========================================================
+   DataTables 3 — skin shadcn/emerald override
+   ========================================================= */
+div.dt-container {
+    @apply px-4 pb-4 pt-2;
+    font-family: var(--font-sans);
+}
+div.dt-container .dt-search input {
+    @apply sa-input h-9 w-56 sm:w-64;
+    border-color: var(--input);
+}
+div.dt-container .dt-length select {
+    @apply sa-input h-9 w-auto pr-8 cursor-pointer;
+}
+div.dt-container .dt-info {
+    @apply text-xs mt-3 font-medium;
+    color: var(--muted-foreground);
+}
+div.dt-container .dt-paging .dt-paging-button {
+    @apply h-8 min-w-8 px-2 mx-0.5 rounded-lg text-xs font-bold border transition;
+    border-color: transparent;
+    color: var(--muted-foreground);
+}
+div.dt-container .dt-paging .dt-paging-button:hover {
+    background-color: var(--secondary);
+    border-color: var(--border);
+    color: var(--foreground);
+}
+div.dt-container .dt-paging .dt-paging-button.current {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+}
+div.dt-container .dt-paging .dt-paging-button.disabled {
+    opacity: .35;
+    pointer-events: none;
+}
+
+/* Tabel */
+table.dataTable {
+    @apply w-full border-collapse text-sm;
+    font-family: var(--font-sans);
+}
+table.dataTable thead th {
+    @apply px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider border-b;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    border-color: var(--border);
+}
+table.dataTable thead th.dt-orderable-asc:hover,
+table.dataTable thead th.dt-orderable-desc:hover {
+    background-color: #e8eeeb;
+}
+table.dataTable thead th.dt-ordering-asc::after,
+table.dataTable thead th.dt-orderable-asc::after { opacity: .55; }
+table.dataTable thead th.dt-ordering-desc::after,
+table.dataTable thead th.dt-orderable-desc::after { opacity: .55; }
+table.dataTable tbody td {
+    @apply px-4 py-3.5 border-b text-[13px] align-middle;
+    color: var(--foreground);
+    border-color: var(--border);
+}
+table.dataTable tbody tr { transition: background-color .15s ease; }
+table.dataTable tbody tr:hover {
+    background-color: #f6faf8;
+}
+table.dataTable tbody tr.selected { background-color: #ecfdf5; }
+table.dataTable.no-footer { border-bottom: none; }
+table.dataTable.compact thead th, table.dataTable.compact tbody td { padding: .5rem .75rem; }
+
+/* Empty state DataTables */
+div.dt-container td.dataTables_empty,
+table.dataTable td.dataTables_empty {
+    @apply text-center py-12 text-sm;
+    color: var(--muted-foreground);
+}
+
+/* Export buttons (DataTables Buttons) */
+div.dt-buttons {
+    @apply flex flex-wrap items-center gap-2;
+}
+div.dt-buttons .dt-button {
+    @apply sa-btn sa-btn-sm border font-bold;
+    background-color: var(--card);
+    border-color: var(--input);
+    color: var(--foreground);
+}
+div.dt-buttons .dt-button:hover {
+    background-color: var(--secondary);
+    border-color: var(--border);
+}
+div.dt-buttons .dt-button dt-button-collection { border-radius: var(--radius); }
+div.dt-button-collection {
+    @apply rounded-xl border shadow-xl overflow-hidden z-50 !bg-white;
+    border-color: var(--border);
+}
+div.dt-button-collection .dt-button {
+    @apply !bg-white rounded-none border-0 border-b text-xs justify-start;
+    border-color: var(--border);
+    color: var(--foreground);
+}
+div.dt-button-collection .dt-button:last-child { border-bottom: none; }
+div.dt-button-collection .dt-button:hover {
+    background: var(--secondary) !important;
+}
+
+/* =========================================================
+   SweetAlert2 — skin shadcn/emerald override
+   ========================================================= */
+.swal2-container { z-index: 99999; }
+.swal2-popup {
+    @apply rounded-2xl border;
+    border-color: var(--border);
+    font-family: var(--font-sans) !important;
+}
+.swal2-title {
+    @apply text-lg font-bold;
+    font-family: var(--font-display) !important;
+    color: var(--foreground) !important;
+}
+.swal2-html-container {
+    @apply text-sm;
+    color: var(--muted-foreground) !important;
+}
+.swal2-actions .swal2-confirm {
+    @apply sa-btn sa-btn-md text-white rounded-xl border-0 shadow-md;
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%) !important;
+    font-family: var(--font-sans) !important;
+}
+.swal2-actions .swal2-confirm:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent) !important; }
+.swal2-actions .swal2-deny,
+.swal2-actions .swal2-cancel {
+    @apply sa-btn sa-btn-md rounded-xl border font-bold;
+    background-color: var(--card) !important;
+    border-color: var(--input) !important;
+    color: var(--foreground) !important;
+    font-family: var(--font-sans) !important;
+}
+.swal2-icon.swal2-warning { border-color: #fde68a !important; color: var(--warning) !important; }
+.swal2-icon.swal2-error { border-color: #fecdd3 !important; color: var(--destructive) !important; }
+.swal2-icon.swal2-success { border-color: #a7f3d0 !important; color: var(--success) !important; }
+.swal2-timer-progress-bar { background: var(--ring) !important; }
+
+/* Toast wrapper (SweetAlert toast) */
+.swal2-toast {
+    @apply rounded-xl shadow-lg border;
+    border-color: var(--border);
+    font-family: var(--font-sans) !important;
+}
+
+/* Dropdown user (topbar) */
+.sa-dropdown {
+    @apply absolute right-0 mt-2 w-56 rounded-xl border bg-white shadow-xl overflow-hidden z-40;
+    border-color: var(--border);
+    transform-origin: top right;
+}
+.sa-dropdown-item {
+    @apply flex items-center gap-2.5 w-full px-4 py-2.5 text-[13px] font-semibold text-left transition;
+    color: var(--foreground);
+}
+.sa-dropdown-item:hover { background-color: var(--secondary); }
+.sa-dropdown-item-danger { color: var(--destructive); }
+.sa-dropdown-item-danger:hover { background-color: #fff1f2; }
+.sa-dropdown-sep { @apply border-t; border-color: var(--border); }

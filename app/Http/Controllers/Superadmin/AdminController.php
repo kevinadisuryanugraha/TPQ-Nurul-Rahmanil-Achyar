@@ -11,7 +11,8 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $admins = Admin::latest()->paginate(10);
+        // DataTables client-side: ambil semua (volume akun pengurus kecil)
+        $admins = Admin::with('roles')->latest()->get();
         return view('superadmin.admins.index', compact('admins'));
     }
 

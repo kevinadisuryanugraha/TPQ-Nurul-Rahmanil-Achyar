@@ -62,34 +62,34 @@
                         <p class="text-sm font-semibold text-emerald-900/60">Belum ada catatan aktivitas perubahan level sistem.</p>
                     </div>
                 @else
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full text-left" data-datatable data-datatable-options='{{ json_encode(["order" => [[0, "desc"]], "columnDefs" => [["targets" => 3, "orderable" => false]]]) }}'>
                         <thead>
-                            <tr class="bg-[#f8faf9] border-b border-emerald-950/8 text-[10px] font-bold text-emerald-900/50 uppercase tracking-wider">
-                                <th class="px-5 py-3">Tanggal & Waktu</th>
-                                <th class="px-5 py-3">Pengurus</th>
-                                <th class="px-5 py-3">Santri</th>
-                                <th class="px-5 py-3">Tindakan</th>
+                            <tr>
+                                <th>Tanggal & Waktu</th>
+                                <th>Pengurus</th>
+                                <th>Santri</th>
+                                <th class="no-export">Tindakan</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-emerald-950/6 text-sm text-emerald-900/80">
+                        <tbody>
                             @foreach($activities as $log)
-                                <tr class="hover:bg-[#f8faf9]/60 transition">
-                                    <td class="px-5 py-3.5 whitespace-nowrap text-xs font-medium text-emerald-900/50">
-                                        {{ $log->created_at }}
+                                <tr>
+                                    <td data-order="{{ (new DateTime($log->created_at))->getTimestamp() }}" class="whitespace-nowrap text-xs font-medium text-emerald-900/50">
+                                        {{ (new DateTime($log->created_at))->format('d M Y, H:i') }}
                                     </td>
-                                    <td class="px-5 py-3.5 font-bold text-emerald-950">
+                                    <td class="font-bold text-emerald-950">
                                         {{ $log->admin->nama ?? 'Sistem' }}
                                     </td>
-                                    <td class="px-5 py-3.5">
+                                    <td class="font-medium text-emerald-950/70">
                                         {{ $log->user->nama_lengkap ?? 'N/A' }}
                                     </td>
-                                    <td class="px-5 py-3.5">
+                                    <td>
                                         @if($log->tipe === 'awal')
-                                            <span class="px-2.5 py-1 bg-[#f8faf9] text-emerald-900 ring-1 ring-emerald-950/10 text-xs font-bold rounded-full">Set Level Awal: {{ $log->level->nama }}</span>
+                                            <span class="sa-badge-neutral">Set Level Awal: {{ $log->level->nama }}</span>
                                         @elseif($log->tipe === 'naik')
-                                            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 text-xs font-bold rounded-full">Naik ke: {{ $log->level->nama }}</span>
+                                            <span class="sa-badge-emerald"><i class="fa-solid fa-arrow-up text-[9px]" aria-hidden="true"></i> Naik ke: {{ $log->level->nama }}</span>
                                         @else
-                                            <span class="px-2.5 py-1 bg-rose-50 text-rose-800 ring-1 ring-rose-200 text-xs font-bold rounded-full">Turun ke: {{ $log->level->nama }}</span>
+                                            <span class="sa-badge-rose"><i class="fa-solid fa-arrow-down text-[9px]" aria-hidden="true"></i> Turun ke: {{ $log->level->nama }}</span>
                                         @endif
                                         @if($log->catatan)
                                             <span class="text-xs text-emerald-900/40 block mt-1">"{{ $log->catatan }}"</span>

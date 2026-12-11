@@ -23,7 +23,7 @@ class DashboardController extends Controller
         // Fetch latest 10 system actions (from level promotion/demotion histories)
         $activities = UserLevelHistory::with(['user', 'level', 'levelSebelumnya', 'admin'])
             ->latest()
-            ->take(10)
+            ->take(25)
             ->get();
 
         return view('superadmin.dashboard', compact('adminCount', 'studentCount', 'contentCount', 'activities'));

@@ -5,97 +5,92 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Header Actions -->
-    <div class="flex items-center justify-between">
-        <p class="text-sm text-gray-500">Kelola akun ustadz/ustadzah dan administrator yang mengoperasikan sistem.</p>
-        <a href="{{ route('superadmin.admins.create') }}" class="px-4 py-2.5 bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold rounded-xl shadow-sm transition text-sm flex items-center space-x-2">
-            <i class="fa-solid fa-user-plus"></i>
+    <!-- Toolbar -->
+    <div class="sa-toolbar">
+        <p class="sa-toolbar-desc">Kelola akun ustadz/ustadzah dan administrator yang mengoperasikan sistem.</p>
+        <a href="{{ route('superadmin.admins.create') }}" class="sa-btn-primary">
+            <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i>
             <span>Tambah Pengurus</span>
         </a>
     </div>
 
-    <!-- Admins Table Card -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-            @if($admins->isEmpty())
-                <div class="p-12 text-center text-gray-400">
-                    <i class="fa-regular fa-user text-4xl mb-3 block"></i>
-                    <p class="text-sm">Belum ada data pengurus terdaftar.</p>
-                </div>
-            @else
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4">Nama</th>
-                            <th class="p-4">Email</th>
-                            <th class="p-4">No. HP</th>
-                            <th class="p-4">Peran (Role)</th>
-                            <th class="p-4">Status</th>
-                            <th class="p-4">Tanggal Dibuat</th>
-                            <th class="p-4 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                        @foreach($admins as $admin)
-                            <tr class="hover:bg-gray-50/50 transition">
-                                <td class="p-4 font-bold text-gray-800">
-                                    {{ $admin->nama }}
-                                </td>
-                                <td class="p-4">
-                                    {{ $admin->email }}
-                                </td>
-                                <td class="p-4">
-                                    {{ $admin->no_hp ?? '-' }}
-                                </td>
-                                <td class="p-4">
-                                    @if($admin->isSuperadmin())
-                                        <span class="px-2.5 py-1 bg-amber-50 text-amber-800 text-xs font-bold rounded-full border border-amber-100">Superadmin</span>
-                                    @else
-                                        <span class="px-2.5 py-1 bg-emerald-50 text-emerald-800 text-xs font-bold rounded-full border border-emerald-100">Admin/Pengurus</span>
-                                    @endif
-                                </td>
-                                <td class="p-4">
-                                    @if($admin->is_active)
-                                        <span class="px-2.5 py-1 bg-emerald-50 text-emerald-800 text-xs font-bold rounded-full border border-emerald-100"><i class="fa-solid fa-circle text-[8px] mr-1.5 align-middle"></i>Aktif</span>
-                                    @else
-                                        <span class="px-2.5 py-1 bg-rose-50 text-rose-800 text-xs font-bold rounded-full border border-rose-100"><i class="fa-solid fa-circle text-[8px] mr-1.5 align-middle"></i>Nonaktif</span>
-                                    @endif
-                                </td>
-                                <td class="p-4 text-xs text-gray-400">
-                                    {{ $admin->created_at->format('d M Y') }}
-                                </td>
-                                <td class="p-4 text-right space-x-2 whitespace-nowrap">
-                                    <!-- Edit Button -->
-                                    <a href="{{ route('superadmin.admins.edit', $admin->id) }}" class="inline-block p-2 text-gray-600 hover:text-emerald-800 rounded-lg hover:bg-gray-50 transition" title="Edit Profil & Reset Password">
-                                        <i class="fa-solid fa-pen-to-square"></i>
-                                    </a>
-                                    
-                                    <!-- Delete (Deactivate) Button -->
-                                    @if(auth()->guard('admin')->id() !== $admin->id)
-                                        @if($admin->is_active)
-                                            <form action="{{ route('superadmin.admins.destroy', $admin->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menonaktifkan akun pengurus ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="p-2 text-rose-600 hover:text-rose-800 rounded-lg hover:bg-rose-50 transition" title="Nonaktifkan Pengurus">
-                                                    <i class="fa-solid fa-user-slash"></i>
-                                                </button>
-                                            </form>
-                                        @endif
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @endif
-        </div>
-        
-        <!-- Pagination -->
-        @if($admins->hasPages())
-            <div class="p-4 border-t border-gray-100 bg-white">
-                {{ $admins->links() }}
+    <!-- Data Table Card (DataTables 3) -->
+    <div class="sa-card overflow-hidden">
+        <div class="sa-card-header">
+            <div>
+                <h3 class="sa-card-title">Data Pengurus</h3>
+                <p class="sa-card-desc">Cari, urutkan, filter, dan ekspor daftar akun pengurus.</p>
             </div>
-        @endif
+            <span class="sa-badge-emerald"><i class="fa-solid fa-users text-[10px]" aria-hidden="true"></i> {{ $admins->count() }} akun</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left" data-datatable>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>No. HP</th>
+                        <th>Peran</th>
+                        <th>Status</th>
+                        <th>Dibuat</th>
+                        <th class="no-export text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($admins as $admin)
+                        <tr>
+                            <td>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-8 h-8 shrink-0 rounded-full bg-emerald-950/90 text-amber-300 text-[11px] font-bold flex items-center justify-center ring-1 ring-amber-400/30">{{ strtoupper(substr($admin->nama, 0, 1)) }}</span>
+                                    <span class="font-bold">{{ $admin->nama }}</span>
+                                </div>
+                            </td>
+                            <td class="font-medium text-emerald-950/70">{{ $admin->email }}</td>
+                            <td class="font-medium text-emerald-950/70">{{ $admin->no_hp ?? '-' }}</td>
+                            <td>
+                                @if($admin->isSuperadmin())
+                                    <span class="sa-badge-amber"><i class="fa-solid fa-shield-halved text-[9px]" aria-hidden="true"></i> Superadmin</span>
+                                @else
+                                    <span class="sa-badge-emerald"><i class="fa-solid fa-user-gear text-[9px]" aria-hidden="true"></i> Admin</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if($admin->is_active)
+                                    <span class="sa-badge-emerald"><span class="sa-badge-dot bg-emerald-500"></span> Aktif</span>
+                                @else
+                                    <span class="sa-badge-rose"><span class="sa-badge-dot bg-rose-500"></span> Nonaktif</span>
+                                @endif
+                            </td>
+                            <td class="text-emerald-950/45 text-xs">{{ $admin->created_at->format('d M Y') }}</td>
+                            <td class="text-right no-export whitespace-nowrap">
+                                <a href="{{ route('superadmin.admins.edit', $admin->id) }}" class="inline-flex w-8 h-8 items-center justify-center rounded-lg text-emerald-950/55 hover:text-emerald-800 hover:bg-emerald-50 transition" title="Edit Profil & Reset Password">
+                                    <i class="fa-solid fa-pen-to-square text-[13px]" aria-hidden="true"></i>
+                                </a>
+                                @if(auth()->guard('admin')->id() !== $admin->id && $admin->is_active)
+                                    <form action="{{ route('superadmin.admins.destroy', $admin->id) }}" method="POST" class="inline"
+                                          data-confirm="{{ json_encode(['title' => 'Nonaktifkan akun ini?', 'text' => 'Akun '.$admin->nama.' tidak akan bisa login lagi. Dapat dipulihkan lewat edit profil.', 'confirmText' => 'Ya, Nonaktifkan', 'icon' => 'warning'], JSON_HEX_TAG) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="inline-flex w-8 h-8 items-center justify-center rounded-lg text-rose-600 hover:text-rose-800 hover:bg-rose-50 transition" title="Nonaktifkan Pengurus">
+                                            <i class="fa-solid fa-user-slash text-[13px]" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7">
+                                <div class="py-12 text-center text-emerald-950/35">
+                                    <i class="fa-regular fa-user text-4xl mb-3 block"></i>
+                                    <p class="text-sm">Belum ada data pengurus terdaftar.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

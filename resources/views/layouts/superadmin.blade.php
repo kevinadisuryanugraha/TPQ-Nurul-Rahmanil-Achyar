@@ -11,47 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tailwind CSS -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        body {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            background-color: #f8faf9;
-        }
-        h1, h2, h3, .font-display {
-            font-family: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
-        }
-        .arabic-text {
-            font-family: 'Amiri', serif;
-        }
-        /* Sidebar nav item aktif: indikator amber kiri */
-        .nav-item {
-            position: relative;
-            transition: background-color .18s ease, color .18s ease;
-        }
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 6px;
-            bottom: 6px;
-            width: 3px;
-            border-radius: 0 3px 3px 0;
-            background: #d97706;
-            opacity: 0;
-            transition: opacity .18s ease;
-        }
-        .nav-item.is-active::before { opacity: 1; }
-        .nav-item.is-active {
-            background: rgba(255,255,255,0.10);
-            color: #fff;
-            font-weight: 700;
-        }
-        /* Scrollbar halus untuk nav */
-        .nav-scroll::-webkit-scrollbar { width: 6px; }
-        .nav-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 999px; }
-        .nav-scroll::-webkit-scrollbar-track { background: transparent; }
-    </style>
+    <!-- Tailwind + Superadmin Design System (shadcn tokens, DataTables, SweetAlert2 skin) -->
+    @vite(['resources/css/app.css', 'resources/css/superadmin.css', 'resources/js/app.js', 'resources/js/superadmin.js'])
     @livewireStyles
 </head>
 <body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-amber-400 selection:text-emerald-950" x-data="{ sidebarOpen: false }">
@@ -154,7 +115,7 @@
                         <span class="text-[10px] text-emerald-100/60 font-medium">Superadmin</span>
                     </div>
                 </div>
-                <form action="{{ route('logout') }}" method="POST" class="inline">
+                <form action="{{ route('logout') }}" method="POST" class="inline" data-confirm='{"title":"Keluar dari aplikasi?","text":"Sesi Anda akan diakhiri. Anda perlu login kembali untuk masuk ke panel.","confirmText":"Ya, Keluar","icon":"question"}'>
                     @csrf
                     <button type="submit" title="Keluar Aplikasi" aria-label="Keluar aplikasi" class="w-9 h-9 shrink-0 rounded-xl text-emerald-100/70 hover:text-white hover:bg-rose-500/80 transition flex items-center justify-center">
                         <i class="fa-solid fa-right-from-bracket text-[13px]"></i>
@@ -169,7 +130,11 @@
         <!-- Topbar -->
         <header class="shrink-0 bg-white/85 backdrop-blur border-b border-emerald-950/8 px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4 z-10">
             <div class="flex items-center gap-3 min-w-0">
-                <h1 class="font-display text-lg font-bold text-emerald-950 tracking-tight truncate">@yield('page_title', 'LMS TPQ')</h1>
+                <nav aria-label="Breadcrumb" class="flex items-center gap-2 min-w-0">
+                    <a href="{{ route('superadmin.dashboard') }}" class="text-xs font-semibold text-emerald-950/45 hover:text-emerald-800 transition shrink-0">Superadmin</a>
+                    <i class="fa-solid fa-angle-right text-[9px] text-emerald-950/25" aria-hidden="true"></i>
+                    <h1 class="font-display text-lg font-bold text-emerald-950 tracking-tight truncate">@yield('page_title', 'LMS TPQ')</h1>
+                </nav>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
                 <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 bg-[#f8faf9] px-3 py-1.5 rounded-full ring-1 ring-emerald-950/10">
@@ -178,31 +143,38 @@
                 <span class="hidden lg:flex items-center text-xs text-emerald-900/70 font-medium px-3 py-1.5 rounded-full bg-[#f8faf9] ring-1 ring-emerald-950/10" aria-hidden="true">
                     {{ now()->translatedFormat('l, d M Y') }}
                 </span>
+                <!-- User dropdown menu -->
+                <div class="relative" x-data="{ open: false }" @keydown.escape="open = false" @click.outside="open = false">
+                    <button type="button" @click="open = !open" class="flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded-full ring-1 ring-emerald-950/10 bg-white hover:bg-[#f8faf9] transition" aria-haspopup="menu" :aria-expanded="open">
+                        <span class="w-6 h-6 rounded-full bg-[#064e3b] text-white text-[11px] font-bold flex items-center justify-center">{{ strtoupper(substr(auth()->guard('admin')->user()->nama, 0, 1)) }}</span>
+                        <span class="hidden sm:block text-xs font-bold text-emerald-950 max-w-[120px] truncate">{{ auth()->guard('admin')->user()->nama }}</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-emerald-950/40" :class="open && 'rotate-180'" aria-hidden="true"></i>
+                    </button>
+                    <div x-show="open" x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-150" x-transition:enter-start="opacity-0 scale-95 -translate-y-1" x-transition:enter-end="opacity-100 scale-100 translate-y-0" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 scale-95" class="sa-dropdown" x-cloak role="menu">
+                        <div class="px-4 py-3 bg-[#f8faf9]">
+                            <p class="text-[13px] font-bold text-emerald-950 truncate">{{ auth()->guard('admin')->user()->nama }}</p>
+                            <p class="text-[11px] text-emerald-950/50 font-medium truncate">{{ auth()->guard('admin')->user()->email }}</p>
+                        </div>
+                        <div class="sa-dropdown-sep"></div>
+                        <a href="{{ route('admin.dashboard', ['panel' => 'pengurus']) }}" class="sa-dropdown-item" role="menuitem">
+                            <i class="fa-solid fa-toolbox w-4 text-center text-emerald-700" aria-hidden="true"></i> Masuk Panel Pengurus
+                        </a>
+                        <form action="{{ route('logout') }}" method="POST" data-confirm='{"title":"Keluar dari aplikasi?","text":"Sesi Anda akan diakhiri. Anda perlu login kembali untuk masuk ke panel.","confirmText":"Ya, Keluar","icon":"question"}'>
+                            @csrf
+                            <button type="submit" class="sa-dropdown-item sa-dropdown-item-danger w-full" role="menuitem">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center" aria-hidden="true"></i> Keluar
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </header>
 
         <!-- Content (scroll independen) -->
         <div class="flex-1 md:overflow-y-auto px-5 sm:px-7 py-6">
             <div class="max-w-7xl mx-auto">
-                <!-- Toast -->
-                @if (session('success'))
-                    <div x-data x-show="true" x-transition.opacity.duration.300ms class="mb-5 p-3.5 bg-white border border-emerald-200/70 rounded-2xl shadow-[0_2px_10px_-4px_rgba(2,44,34,0.12)] text-sm text-emerald-900 flex items-center gap-3">
-                        <span class="w-8 h-8 shrink-0 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-check text-xs" aria-hidden="true"></i></span>
-                        <span class="font-semibold">{{ session('success') }}</span>
-                    </div>
-                @endif
-                @if (session('error'))
-                    <div x-data x-show="true" x-transition.opacity.duration.300ms class="mb-5 p-3.5 bg-white border border-rose-200/70 rounded-2xl shadow-[0_2px_10px_-4px_rgba(159,18,57,0.12)] text-sm text-rose-800 flex items-center gap-3">
-                        <span class="w-8 h-8 shrink-0 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></span>
-                        <span class="font-semibold">{{ session('error') }}</span>
-                    </div>
-                @endif
-                @if (session('warning'))
-                    <div x-data x-show="true" x-transition.opacity.duration.300ms class="mb-5 p-3.5 bg-white border border-amber-200/70 rounded-2xl shadow-[0_2px_10px_-4px_rgba(217,119,6,0.12)] text-sm text-amber-800 flex items-center gap-3">
-                        <span class="w-8 h-8 shrink-0 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation text-xs" aria-hidden="true"></i></span>
-                        <span class="font-semibold">{{ session('warning') }}</span>
-                    </div>
-                @endif
+                <!-- Flash messages → SweetAlert2 toast (render data JSON, konsumsi di superadmin.js) -->
+                <div id="sa-flash-data" class="hidden">{{ json_encode(['success' => session('success'), 'error' => session('error'), 'warning' => session('warning')]) }}</div>
 
                 @yield('content')
             </div>

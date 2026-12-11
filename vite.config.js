@@ -8,6 +8,8 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/landing-3d.js',
+                'resources/css/superadmin.css',
+                'resources/js/superadmin.js',
             ],
             refresh: true,
         }),
