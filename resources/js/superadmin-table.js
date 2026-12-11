@@ -5,9 +5,9 @@
  */
 import $ from 'jquery';
 import DataTable from 'datatables.net';
-import 'datatables.net-dt';
+import 'datatables.net-dt/css/dataTables.dataTables.min.css';
 import 'datatables.net-buttons';
-import 'datatables.net-buttons-dt';
+import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
 import jszip from 'jszip';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
@@ -55,6 +55,7 @@ const EXPORT_BUTTONS = [
 document.querySelectorAll('table[data-datatable]').forEach((tableEl) => {
     const options = {
         autoWidth: false,
+        scrollX: true,
         order: [],
         language: {
             search: '',

@@ -63,6 +63,7 @@
                             </td>
                             <td class="text-emerald-950/45 text-xs">{{ $admin->created_at->format('d M Y') }}</td>
                             <td class="text-right no-export whitespace-nowrap">
+                                <div class="flex items-center justify-end gap-1.5">
                                 <a href="{{ route('superadmin.admins.edit', $admin->id) }}" class="inline-flex w-8 h-8 items-center justify-center rounded-lg text-emerald-950/55 hover:text-emerald-800 hover:bg-emerald-50 transition" title="Edit Profil & Reset Password">
                                     <i class="fa-solid fa-pen-to-square text-[13px]" aria-hidden="true"></i>
                                 </a>
@@ -76,6 +77,7 @@
                                         </button>
                                     </form>
                                 @endif
+                                </div>
                             </td>
                         </tr>
                     @empty
