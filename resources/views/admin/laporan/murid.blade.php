@@ -41,19 +41,19 @@
 <!-- Students List -->
 <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200 text-left">
-            <thead class="bg-gray-50">
+        <table data-datatable>
+            <thead>
                 <tr>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Santri</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Username</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Level Kelas</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Rapor</th>
+                    <th>Santri</th>
+                    <th>Username</th>
+                    <th>Level Kelas</th>
+                    <th>Status</th>
+                    <th class="text-right">Rapor</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse($students as $student)
-                    <tr class="hover:bg-gray-50 transition duration-150">
+                    <tr>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <div class="flex items-center space-x-3">
                                 <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
@@ -101,12 +101,5 @@
             </tbody>
         </table>
     </div>
-
-    <!-- Pagination -->
-    @if($students->hasPages())
-        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            {{ $students->links() }}
-        </div>
-    @endif
 </div>
 @endsection

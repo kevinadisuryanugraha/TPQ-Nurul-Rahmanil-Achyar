@@ -40,7 +40,7 @@ class LaporanController extends Controller
             });
         }
 
-        $students = $query->paginate(20)->withQueryString();
+        $students = $query->get();
         $levels = Level::orderBy('urutan')->get();
 
         return view('admin.laporan.murid', compact('students', 'levels'));

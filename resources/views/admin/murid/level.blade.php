@@ -15,17 +15,17 @@
     <!-- Levels Card Table -->
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <div class="sa-table-wrap"><table class="sa-table">
                 <thead>
-                    <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                        <th class="p-4 w-20">Urutan</th>
-                        <th class="p-4">Nama Level</th>
-                        <th class="p-4">Deskripsi Tingkatan</th>
-                        <th class="p-4 text-center">Jumlah Santri Aktif</th>
-                        <th class="p-4 text-right">Aksi</th>
+                    <tr>
+                        <th>Urutan</th>
+                        <th>Nama Level</th>
+                        <th>Deskripsi Tingkatan</th>
+                        <th class="text-center">Jumlah Santri Aktif</th>
+                        <th class="text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                <tbody>
                     @foreach($levels as $lvl)
                         <tr class="hover:bg-gray-50/50 transition">
                             <td class="p-4 font-mono font-bold text-gray-400">
@@ -48,7 +48,7 @@
                         </tr>
                     @endforeach
                 </tbody>
-            </table>
+            </table></div>
         </div>
     </div>
 </div>

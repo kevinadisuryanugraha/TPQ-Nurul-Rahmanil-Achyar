@@ -79,11 +79,4 @@ document.addEventListener('submit', (e) => {
     });
 });
 
-// ---- Lazy load DataTables saat ada tabel [data-datatable] ----
-document.addEventListener('DOMContentLoaded', () => {
-    if (document.querySelector('table[data-datatable]')) {
-        import('./superadmin-table.js')
-            .then(() => document.dispatchEvent(new CustomEvent('sa:table-ready')))
-            .catch((err) => console.error('DataTables load gagal:', err));
-    }
-});
+// DataTables di-load lazy oleh app.js (chunk admin-table.js)

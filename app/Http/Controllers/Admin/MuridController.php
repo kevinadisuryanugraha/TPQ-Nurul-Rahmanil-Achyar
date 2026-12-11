@@ -41,7 +41,7 @@ class MuridController extends Controller
             });
         }
 
-        $students = $query->paginate(20)->withQueryString();
+        $students = $query->get();
         $levels = Level::orderBy('urutan')->get();
 
         return view('admin.murid.index', compact('students', 'levels'));

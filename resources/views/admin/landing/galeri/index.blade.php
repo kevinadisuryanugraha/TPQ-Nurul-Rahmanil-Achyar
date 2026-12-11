@@ -25,20 +25,20 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left text-xs">
+                <table data-datatable>
                     <thead>
-                        <tr class="bg-stone-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
-                            <th class="p-4 w-24">Thumbnail</th>
-                            <th class="p-4">Judul / Kategori</th>
-                            <th class="p-4 text-center">Urutan</th>
-                            <th class="p-4 text-center">Status</th>
-                            <th class="p-4 text-right">Aksi</th>
+                        <tr>
+                            <th>Thumbnail</th>
+                            <th>Judul / Kategori</th>
+                            <th class="text-center">Urutan</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-right no-export">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody>
                         @foreach($galleries as $gal)
-                            <tr class="hover:bg-stone-50/50 transition">
-                                <td class="p-4">
+                            <tr>
+                                <td class="no-export">
                                     <img src="{{ $gal->gambar }}" alt="{{ $gal->judul ?? 'Foto' }}" class="w-16 h-12 object-cover rounded-lg border border-gray-100 shadow-sm">
                                 </td>
                                 <td class="p-4">
@@ -59,7 +59,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="p-4 text-right">
+                                <td class="no-export text-right">
                                     <div class="flex items-center justify-end space-x-2">
                                         <a href="{{ route('admin.landing.galeri.edit', $gal->id) }}" class="p-2 text-emerald-800 hover:text-emerald-950 hover:bg-emerald-50 rounded-lg transition" title="Ubah">
                                             <i class="fa-solid fa-pen-to-square text-sm"></i>

@@ -34,17 +34,17 @@
 <!-- Announcements Table/List -->
 <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200 text-left">
-            <thead class="bg-gray-50">
+        <table data-datatable>
+            <thead>
                 <tr>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pengumuman</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Target Penerima</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Jadwal Tampil</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Aksi</th>
+                    <th>Pengumuman</th>
+                    <th>Target Penerima</th>
+                    <th>Jadwal Tampil</th>
+                    <th>Status</th>
+                    <th class="text-right no-export">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse($pengumumans as $item)
                     <tr class="hover:bg-gray-50 transition duration-150">
                         <td class="px-6 py-4">
@@ -85,7 +85,7 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-6 py-4 text-right text-sm font-medium space-x-1.5 whitespace-nowrap">
+                        <td class="no-export px-6 py-4 text-right text-sm font-medium space-x-1.5 whitespace-nowrap">
                             <a href="{{ route('admin.pengumuman.edit', $item->id) }}" 
                                 class="text-amber-600 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 p-2.5 rounded-xl transition inline-block"
                                 title="Edit">
@@ -111,12 +111,5 @@
             </tbody>
         </table>
     </div>
-
-    <!-- Pagination -->
-    @if($pengumumans->hasPages())
-        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            {{ $pengumumans->links() }}
-        </div>
-    @endif
 </div>
 @endsection

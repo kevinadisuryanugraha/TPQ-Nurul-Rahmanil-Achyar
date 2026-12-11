@@ -1,5 +1,5 @@
 /**
- * Superadmin DataTables module — LOADED LAZILY (dynamic import)
+ * Table module — panel admin & superadmin (satu sumber kebenaran) — LOADED LAZILY (dynamic import)
  * Hanya di-load saat halaman punya tabel [data-datatable].
  * Chunk terpisah: jQuery + DataTables 3 + Buttons (Excel/PDF/Print/Copy).
  */

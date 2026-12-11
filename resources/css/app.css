@@ -1,3 +1,6 @@
+@import './tokens.css';
+@import './table-system.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

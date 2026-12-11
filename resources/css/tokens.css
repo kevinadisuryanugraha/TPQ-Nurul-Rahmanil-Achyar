@@ -1,0 +1,37 @@
+/* =========================================================
+   Design Tokens — satu sumber kebenaran seluruh panel
+   Brand: Deep Emerald #022c22 / Mist #f8faf9 / Gold #d97706
+   Di-import oleh app.css (layout admin, superadmin, public).
+   ========================================================= */
+
+[x-cloak] { display: none !important; }
+
+:root {
+    /* shadcn-style semantic tokens (emerald brand adaptation) */
+    --background: #f8faf9;
+    --foreground: #0b1f19;
+    --card: #ffffff;
+    --card-foreground: #0b1f19;
+    --primary: #064e3b;
+    --primary-foreground: #f8faf9;
+    --secondary: #eef3f0;
+    --secondary-foreground: #064e3b;
+    --muted: #f1f5f3;
+    --muted-foreground: #5c7168;
+    --accent: #fff7ed;
+    --accent-foreground: #9a3412;
+    --destructive: #e11d48;
+    --destructive-foreground: #fff1f2;
+    --success: #059669;
+    --warning: #d97706;
+    --border: #e2e9e5;
+    --input: #d9e2dd;
+    --ring: #10b981;
+    --radius: 0.75rem;
+
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+    --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arabic-text { font-family: 'Amiri', serif; }

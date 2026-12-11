@@ -35,7 +35,7 @@ class KontenController extends Controller
             $query->where('kategori', $request->kategori);
         }
 
-        $doas = $query->paginate(15)->withQueryString();
+        $doas = $query->get();
         $categories = Doa::select('kategori')->distinct()->pluck('kategori');
 
         return view('admin.konten.doa.index', compact('doas', 'categories'));
@@ -119,7 +119,7 @@ class KontenController extends Controller
             });
         }
 
-        $hadists = $query->paginate(15)->withQueryString();
+        $hadists = $query->get();
 
         return view('admin.konten.hadist.index', compact('hadists'));
     }

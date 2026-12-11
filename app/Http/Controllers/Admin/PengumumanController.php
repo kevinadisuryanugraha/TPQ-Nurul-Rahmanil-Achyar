@@ -18,7 +18,7 @@ class PengumumanController extends Controller
             $query->where('judul', 'like', "%{$search}%");
         }
 
-        $pengumumans = $query->paginate(15)->withQueryString();
+        $pengumumans = $query->get();
 
         return view('admin.pengumuman.index', compact('pengumumans'));
     }

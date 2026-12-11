@@ -69,19 +69,19 @@
                     <p class="text-sm">Tidak ditemukan data santri yang cocok.</p>
                 </div>
             @else
-                <table class="w-full text-left border-collapse">
+                <table data-datatable class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4">Santri</th>
-                            <th class="p-4">Username</th>
-                            <th class="p-4">Jenis Kelamin</th>
-                            <th class="p-4">Level Saat Ini</th>
-                            <th class="p-4">Wali Santri</th>
-                            <th class="p-4">Status</th>
-                            <th class="p-4 text-right">Aksi</th>
+                        <tr>
+                            <th>Santri</th>
+                            <th>Username</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Level Saat Ini</th>
+                            <th>Wali Santri</th>
+                            <th>Status</th>
+                            <th class="no-export text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                    <tbody>
                         @foreach($students as $student)
                             <tr class="hover:bg-gray-50/50 transition">
                                 <td class="p-4">
@@ -128,7 +128,8 @@
                                         <span class="px-2.5 py-1 bg-rose-50 text-rose-800 text-xs font-bold rounded-full border border-rose-100"><i class="fa-solid fa-circle text-[8px] mr-1.5 align-middle"></i>Nonaktif</span>
                                     @endif
                                 </td>
-                                <td class="p-4 text-right space-x-2 whitespace-nowrap">
+                                <td class="no-export">
+                                    <div class="flex justify-end gap-1.5">
                                     <!-- Detail Button -->
                                     <a href="{{ route('admin.murid.show', $student->id) }}" class="inline-block p-2 text-gray-600 hover:text-emerald-800 rounded-lg hover:bg-gray-50 transition" title="Buka Detail Profil & Evaluasi">
                                         <i class="fa-solid fa-address-card"></i>
@@ -147,6 +148,7 @@
                                             </button>
                                         </form>
                                     @endif
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -154,13 +156,5 @@
                 </table>
             @endif
         </div>
-
-        <!-- Pagination -->
-        @if($students->hasPages())
-            <div class="p-4 border-t border-gray-100 bg-white">
-                {{ $students->links() }}
-            </div>
-        @endif
     </div>
-</div>
 @endsection

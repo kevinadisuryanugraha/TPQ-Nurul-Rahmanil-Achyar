@@ -62,20 +62,20 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left text-xs">
+                <table data-datatable>
                     <thead>
-                        <tr class="bg-stone-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
-                            <th class="p-4">Tanggal Daftar</th>
-                            <th class="p-4">Nama Calon Santri</th>
-                            <th class="p-4">Nama Orang Tua</th>
-                            <th class="p-4">No. WhatsApp</th>
-                            <th class="p-4 text-center">Status</th>
-                            <th class="p-4 text-right">Aksi</th>
+                        <tr>
+                            <th>Tanggal Daftar</th>
+                            <th>Nama Calon Santri</th>
+                            <th>Nama Orang Tua</th>
+                            <th>No. WhatsApp</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-right no-export">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody>
                         @foreach($registrations as $reg)
-                            <tr class="hover:bg-stone-50/50 transition">
+                            <tr>
                                 <td class="p-4 text-gray-500">
                                     {{ $reg->created_at->format('d M Y, H:i') }}
                                 </td>
@@ -120,7 +120,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="p-4 text-right">
+                                <td class="no-export text-right">
                                     <div class="flex items-center justify-end space-x-2">
                                         <a href="{{ route('admin.landing.pendaftaran.show', $reg->id) }}" class="px-3 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-100 hover:bg-emerald-100 rounded-lg text-[10px] font-bold transition flex items-center">
                                             <i class="fa-solid fa-magnifying-glass mr-1"></i> Detail / Review
@@ -131,11 +131,6 @@
                         @endforeach
                     </tbody>
                 </table>
-            </div>
-
-            <!-- Pagination -->
-            <div class="p-4 border-t border-gray-100">
-                {{ $registrations->links() }}
             </div>
         @endif
     </div>

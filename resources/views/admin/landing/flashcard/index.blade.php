@@ -11,17 +11,17 @@
     </div>
 
     <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
-        <table class="w-full text-left border-collapse">
+        <table data-datatable>
             <thead>
-                <tr class="bg-gray-50 text-[10px] text-gray-400 uppercase border-b border-gray-100 font-bold">
-                    <th class="px-6 py-4">Nama Dek</th>
-                    <th class="px-6 py-4">Tipe Sumber</th>
-                    <th class="px-6 py-4">Rekomendasi Level</th>
-                    <th class="px-6 py-4">Status</th>
-                    <th class="px-6 py-4 text-right">Aksi</th>
+                <tr>
+                    <th>Nama Dek</th>
+                    <th>Tipe Sumber</th>
+                    <th>Rekomendasi Level</th>
+                    <th>Status</th>
+                    <th class="text-right no-export">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-50 text-sm text-gray-700">
+            <tbody>
                 @foreach($decks as $deck)
                 <tr>
                     <td class="px-6 py-4">
@@ -41,7 +41,7 @@
                     <td class="px-6 py-4">
                         <span class="w-2.5 h-2.5 rounded-full inline-block {{ $deck->is_active ? 'bg-emerald-500' : 'bg-gray-300' }}"></span>
                     </td>
-                    <td class="px-6 py-4 text-right space-x-1">
+                    <td class="no-export px-6 py-4 text-right space-x-1">
                         @if($deck->source_type === 'custom')
                             <a href="{{ route('admin.konten.flashcard.items.index', $deck->id) }}" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold transition">
                                 <i class="fa-solid fa-list-check mr-1"></i> Kelola Kartu

@@ -48,18 +48,18 @@
                     <p class="text-sm">Tidak ada santri aktif untuk dicatat absensinya.</p>
                 </div>
             @else
-                <table class="w-full text-left border-collapse">
+                <div class="sa-table-wrap"><table class="sa-table">
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4 w-[35%]">Nama Santri</th>
-                            <th class="p-4 text-center">Hadir</th>
-                            <th class="p-4 text-center">Izin</th>
-                            <th class="p-4 text-center">Sakit</th>
-                            <th class="p-4 text-center">Alpha</th>
-                            <th class="p-4 w-[35%]">Catatan Khusus</th>
+                        <tr>
+                            <th class="w-[35%]">Nama Santri</th>
+                            <th class="text-center">Hadir</th>
+                            <th class="text-center">Izin</th>
+                            <th class="text-center">Sakit</th>
+                            <th class="text-center">Alpha</th>
+                            <th class="w-[35%]">Catatan Khusus</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                    <tbody>
                         @foreach($studentsList as $student)
                             <tr class="hover:bg-gray-50/50 transition">
                                 <td class="p-4">
@@ -111,7 +111,7 @@
                             </tr>
                         @endforeach
                     </tbody>
-                </table>
+                </table></div>
             @endif
         </div>
 

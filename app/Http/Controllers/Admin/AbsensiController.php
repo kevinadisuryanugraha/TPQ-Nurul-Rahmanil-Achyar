@@ -34,7 +34,7 @@ class AbsensiController extends Controller
             $query->where('status', $request->status);
         }
 
-        $records = $query->paginate(20)->withQueryString();
+        $records = $query->paginate(50)->withQueryString();
         $students = User::where('is_active', true)->orderBy('nama_lengkap')->get();
 
         return view('admin.absensi.index', compact('records', 'students'));

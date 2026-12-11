@@ -25,22 +25,22 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left text-xs">
+                <table data-datatable>
                     <thead>
-                        <tr class="bg-stone-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
-                            <th class="p-4 w-12 text-center">Foto</th>
-                            <th class="p-4">Nama / Wali</th>
-                            <th class="p-4">Isi Testimoni</th>
-                            <th class="p-4 text-center">Rating</th>
-                            <th class="p-4 text-center">Urutan</th>
-                            <th class="p-4 text-center">Status</th>
-                            <th class="p-4 text-right">Aksi</th>
+                        <tr>
+                            <th class="text-center">Foto</th>
+                            <th>Nama / Wali</th>
+                            <th>Isi Testimoni</th>
+                            <th class="text-center">Rating</th>
+                            <th class="text-center">Urutan</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-right no-export">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody>
                         @foreach($testimonials as $test)
-                            <tr class="hover:bg-stone-50/50 transition">
-                                <td class="p-4 text-center">
+                            <tr>
+                                <td class="no-export text-center">
                                     @if($test->foto)
                                         <img src="{{ $test->foto }}" alt="{{ $test->nama }}" class="w-10 h-10 rounded-full object-cover border border-gray-100 shadow-sm mx-auto">
                                     @else
@@ -77,7 +77,7 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="p-4 text-right">
+                                <td class="no-export text-right">
                                     <div class="flex items-center justify-end space-x-2">
                                         <a href="{{ route('admin.landing.testimoni.edit', $test->id) }}" class="p-2 text-emerald-800 hover:text-emerald-950 hover:bg-emerald-50 rounded-lg transition" title="Ubah">
                                             <i class="fa-solid fa-pen-to-square text-sm"></i>

@@ -78,18 +78,18 @@
                     <p class="text-sm">Tidak ditemukan riwayat catatan absensi.</p>
                 </div>
             @else
-                <table class="w-full text-left border-collapse">
+                <table class="sa-table">
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4">Tanggal & Sesi</th>
-                            <th class="p-4">Nama Santri</th>
-                            <th class="p-4">Status</th>
-                            <th class="p-4">Catatan / Alasan</th>
-                            <th class="p-4">Petugas</th>
-                            <th class="p-4 text-right">Aksi</th>
+                        <tr>
+                            <th>Tanggal & Sesi</th>
+                            <th>Nama Santri</th>
+                            <th>Status</th>
+                            <th>Catatan / Alasan</th>
+                            <th>Petugas</th>
+                            <th class="text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                    <tbody>
                         @foreach($records as $rec)
                             <tr class="hover:bg-gray-50/50 transition">
                                 <td class="p-4">
@@ -116,7 +116,8 @@
                                 <td class="p-4 text-xs text-gray-400">
                                     {{ $rec->admin->nama ?? '-' }}
                                 </td>
-                                <td class="p-4 text-right space-x-2 whitespace-nowrap">
+                                <td class="no-export">
+                                    <div class="flex justify-end gap-1.5">
                                     <!-- Edit Button -->
                                     <a href="{{ route('admin.absensi.edit', $rec->id) }}" class="inline-block p-2 text-gray-600 hover:text-emerald-800 rounded-lg hover:bg-gray-50 transition" title="Koreksi Absensi">
                                         <i class="fa-solid fa-pen-to-square"></i>
@@ -129,20 +130,21 @@
                                             <i class="fa-solid fa-trash-can"></i>
                                         </button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Pagination -->
+            @if($records->hasPages())
+                <div class="px-4 py-4 border-t border-gray-100 bg-white">
+                    {{ $records->links() }}
+                </div>
+            @endif
             @endif
         </div>
-
-        <!-- Pagination -->
-        @if($records->hasPages())
-            <div class="p-4 border-t border-gray-100 bg-white">
-                {{ $records->links() }}
-            </div>
-        @endif
     </div>
-</div>
 @endsection

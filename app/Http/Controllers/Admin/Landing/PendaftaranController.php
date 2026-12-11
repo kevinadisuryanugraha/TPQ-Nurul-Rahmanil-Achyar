@@ -30,7 +30,7 @@ class PendaftaranController extends Controller
             $query->where('status', $request->input('status'));
         }
 
-        $registrations = $query->paginate(20)->withQueryString();
+        $registrations = $query->get();
 
         return view('admin.landing.pendaftaran.index', compact('registrations'));
     }

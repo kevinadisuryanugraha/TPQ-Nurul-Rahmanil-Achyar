@@ -50,19 +50,19 @@
                     <p class="text-sm">Belum ada data santri aktif terdaftar.</p>
                 </div>
             @else
-                <table class="w-full text-left border-collapse">
+                <div class="sa-table-wrap"><table class="sa-table">
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4">Nama Santri</th>
-                            <th class="p-4 text-center">Hadir</th>
-                            <th class="p-4 text-center">Izin</th>
-                            <th class="p-4 text-center">Sakit</th>
-                            <th class="p-4 text-center">Alpha</th>
-                            <th class="p-4 text-center">Total Sesi</th>
-                            <th class="p-4 w-[25%]">Tingkat Kehadiran</th>
+                        <tr>
+                            <th>Nama Santri</th>
+                            <th class="text-center">Hadir</th>
+                            <th class="text-center">Izin</th>
+                            <th class="text-center">Sakit</th>
+                            <th class="text-center">Alpha</th>
+                            <th class="text-center">Total Sesi</th>
+                            <th class="w-[25%]">Tingkat Kehadiran</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                    <tbody>
                         @foreach($attendanceData as $data)
                             <tr class="hover:bg-gray-50/50 transition">
                                 <td class="p-4">
@@ -98,7 +98,7 @@
                             </tr>
                         @endforeach
                     </tbody>
-                </table>
+                </table></div>
             @endif
         </div>
     </div>

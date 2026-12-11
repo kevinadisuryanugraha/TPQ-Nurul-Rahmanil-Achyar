@@ -7,36 +7,6 @@
 @tailwind utilities;
 
 @layer base {
-    [x-cloak] { display: none !important; }
-
-    :root {
-        /* shadcn-style semantic tokens (emerald brand adaptation) */
-        --background: #f8faf9;
-        --foreground: #0b1f19;
-        --card: #ffffff;
-        --card-foreground: #0b1f19;
-        --primary: #064e3b;
-        --primary-foreground: #f8faf9;
-        --secondary: #eef3f0;
-        --secondary-foreground: #064e3b;
-        --muted: #f1f5f3;
-        --muted-foreground: #5c7168;
-        --accent: #fff7ed;
-        --accent-foreground: #9a3412;
-        --destructive: #e11d48;
-        --destructive-foreground: #fff1f2;
-        --success: #059669;
-        --warning: #d97706;
-        --border: #e2e9e5;
-        --input: #d9e2dd;
-        --ring: #10b981;
-        --radius: 0.75rem;
-
-        --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-        --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
-        --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
     body {
         font-family: var(--font-sans);
         background-color: var(--background);
@@ -46,8 +16,6 @@
     h1, h2, h3, .font-display {
         font-family: var(--font-display);
     }
-
-    .arabic-text { font-family: 'Amiri', serif; }
 
     /* Sidebar nav aktif: indikator amber kiri */
     .nav-item {
@@ -200,126 +168,6 @@
     /* ---- Toolbar halaman (header actions) ---- */
     .sa-toolbar { @apply flex flex-wrap items-center justify-between gap-3; }
     .sa-toolbar-desc { @apply text-sm; color: var(--muted-foreground); }
-}
-
-/* =========================================================
-   DataTables 3 — skin shadcn/emerald override
-   Specificity di-boost (body div.dt-container) supaya menang
-   atas CSS resmi DataTables/Buttons yang di-load belakangan
-   (lazy chunk). Tanpa ini tampilan DT balik ke default.
-   ========================================================= */
-body div.dt-container {
-    @apply px-4 pb-4 pt-2;
-    font-family: var(--font-sans);
-}
-body div.dt-container .dt-search input {
-    @apply sa-input h-9 w-56 sm:w-64;
-    border-color: var(--input);
-}
-body div.dt-container .dt-length select {
-    @apply sa-input h-9 w-auto pr-8 cursor-pointer;
-}
-body div.dt-container .dt-length label {
-    @apply text-xs font-medium;
-    color: var(--muted-foreground);
-}
-body div.dt-container .dt-info {
-    @apply text-xs font-medium;
-    color: var(--muted-foreground);
-}
-/* Layout: start cell (length+search) dempet kiri, end cell (ekspor) kanan */
-body div.dt-container .dt-layout-row { flex-wrap: wrap; gap: 10px; }
-body div.dt-container .dt-layout-cell { min-width: 0; }
-body div.dt-container .dt-layout-cell.dt-layout-start { justify-content: flex-start; gap: 10px; }
-body div.dt-container .dt-layout-cell.dt-layout-end { justify-content: flex-end; }
-body div.dt-container .dt-paging .dt-paging-button {
-    @apply h-8 min-w-8 px-2 mx-[3px] rounded-lg text-xs font-bold border transition;
-    border-color: transparent;
-    color: var(--muted-foreground);
-}
-body div.dt-container .dt-paging .dt-paging-button:hover {
-    background-color: var(--secondary);
-    border-color: var(--border);
-    color: var(--foreground);
-}
-body div.dt-container .dt-paging .dt-paging-button.current {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: var(--primary-foreground);
-}
-body div.dt-container .dt-paging .dt-paging-button.disabled {
-    opacity: .35;
-    pointer-events: none;
-}
-
-/* Tabel */
-body div.dt-container table.dataTable {
-    @apply w-full border-collapse text-sm;
-    font-family: var(--font-sans);
-}
-body div.dt-container table.dataTable thead th {
-    @apply px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider border-b;
-    background-color: var(--muted);
-    color: var(--muted-foreground);
-    border-color: var(--border);
-}
-body div.dt-container table.dataTable thead th.dt-orderable-asc:hover,
-body div.dt-container table.dataTable thead th.dt-orderable-desc:hover {
-    background-color: #e8eeeb;
-}
-body div.dt-container table.dataTable thead th.dt-ordering-asc::after,
-body div.dt-container table.dataTable thead th.dt-orderable-asc::after { opacity: .55; }
-body div.dt-container table.dataTable thead th.dt-ordering-desc::after,
-body div.dt-container table.dataTable thead th.dt-orderable-desc::after { opacity: .55; }
-body div.dt-container table.dataTable tbody td {
-    @apply px-4 py-3.5 border-b text-[13px] align-middle;
-    color: var(--foreground);
-    border-color: var(--border);
-}
-body div.dt-container table.dataTable tbody tr { transition: background-color .15s ease; }
-body div.dt-container table.dataTable tbody tr:hover {
-    background-color: #f6faf8;
-}
-body div.dt-container table.dataTable tbody tr.selected { background-color: #ecfdf5; }
-body div.dt-container table.dataTable.no-footer { border-bottom: none; }
-
-/* Empty state DataTables */
-body div.dt-container td.dataTables_empty {
-    @apply text-center py-12 text-sm;
-    color: var(--muted-foreground);
-}
-
-/* Export buttons (DataTables Buttons) */
-body div.dt-container div.dt-buttons {
-    @apply flex flex-wrap items-center gap-2;
-    position: relative;
-}
-body div.dt-container div.dt-buttons .dt-button {
-    @apply sa-btn sa-btn-sm border font-bold;
-    background-color: var(--card);
-    border-color: var(--input);
-    color: var(--foreground);
-}
-body div.dt-container div.dt-buttons .dt-button:hover {
-    background-color: var(--secondary);
-    border-color: var(--border);
-}
-body div.dt-container .dt-button-collection {
-    @apply rounded-xl border shadow-xl overflow-hidden z-50;
-    background-color: var(--card) !important;
-    border-color: var(--border);
-    width: 13rem !important;
-    padding: .4rem 0 !important;
-}
-body div.dt-container .dt-button-collection .dt-button {
-    @apply rounded-none border-0 border-b text-xs justify-start;
-    background-color: transparent !important;
-    border-color: var(--border);
-    color: var(--foreground);
-}
-body div.dt-container .dt-button-collection .dt-button:last-child { border-bottom: none; }
-body div.dt-container .dt-button-collection .dt-button:hover {
-    background-color: var(--secondary) !important;
 }
 
 /* =========================================================

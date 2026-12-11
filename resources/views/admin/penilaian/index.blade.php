@@ -59,19 +59,19 @@
                     <p class="text-sm">Belum ada catatan evaluasi baru diinput hari ini.</p>
                 </div>
             @else
-                <table class="w-full text-left border-collapse">
+                <table data-datatable>
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
-                            <th class="p-4">Tanggal Penilaian</th>
-                            <th class="p-4">Nama Santri</th>
-                            <th class="p-4">Bidang/Domain</th>
-                            <th class="p-4">Rincian Evaluasi</th>
-                            <th class="p-4">Ustadz/Ustadzah</th>
+                        <tr>
+                            <th>Tanggal Penilaian</th>
+                            <th>Nama Santri</th>
+                            <th>Bidang/Domain</th>
+                            <th>Rincian Evaluasi</th>
+                            <th>Ustadz/Ustadzah</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                    <tbody>
                         @foreach($allLogs as $log)
-                            <tr class="hover:bg-gray-50/50 transition">
+                            <tr>
                                 <td class="p-4 text-xs text-gray-400 whitespace-nowrap">
                                     {{ $log->tanggal->format('d M Y') }}
                                 </td>
