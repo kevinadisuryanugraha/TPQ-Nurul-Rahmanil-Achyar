@@ -142,10 +142,10 @@
                 <p class="text-[10px] text-emerald-200 mt-0.5">Lantunan Indah 99 Nama Allah (Hijjaz)</p>
             </div>
             <!-- Speed Controller -->
-            <div class="flex items-center space-x-1 bg-white/10 rounded-xl p-0.5 text-[9px] font-bold">
-                <button @click="setSpeed(1.0)" :class="fullPlaybackRate === 1.0 ? 'bg-amber-400 text-emerald-950 shadow-xs' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.0x</button>
-                <button @click="setSpeed(1.25)" :class="fullPlaybackRate === 1.25 ? 'bg-amber-400 text-emerald-950 shadow-xs' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.25x</button>
-                <button @click="setSpeed(1.5)" :class="fullPlaybackRate === 1.5 ? 'bg-amber-400 text-emerald-950 shadow-xs' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.5x</button>
+            <div class="flex items-center space-x-1 bg-white/10 rounded-xl p-0.5 text-[10px] font-bold">
+                <button @click="setSpeed(1.0)" :class="fullPlaybackRate === 1.0 ? 'bg-amber-400 text-emerald-950 shadow-sm' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.0x</button>
+                <button @click="setSpeed(1.25)" :class="fullPlaybackRate === 1.25 ? 'bg-amber-400 text-emerald-950 shadow-sm' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.25x</button>
+                <button @click="setSpeed(1.5)" :class="fullPlaybackRate === 1.5 ? 'bg-amber-400 text-emerald-950 shadow-sm' : 'text-white'" class="px-2 py-0.5 rounded-lg transition">1.5x</button>
             </div>
         </div>
 
@@ -159,7 +159,7 @@
             <div class="flex-1 space-y-1">
                 <input type="range" min="0" :max="fullDuration || 100" :value="fullCurrentTime" @input="seekFull($event.target.value)"
                     class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-amber-400 focus:outline-none">
-                <div class="flex justify-between text-[8px] text-emerald-200/80 font-mono">
+                <div class="flex justify-between text-[10px] text-emerald-200/80 font-mono">
                     <span x-text="formatTime(fullCurrentTime)">00:00</span>
                     <span x-text="formatTime(fullDuration)">00:00</span>
                 </div>
@@ -173,7 +173,7 @@
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
         </span>
         <input type="text" x-model="search" placeholder="Cari nama Allah..."
-            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-xs">
+            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-sm">
     </div>
 
     <!-- Counter -->
@@ -186,14 +186,14 @@
         @forelse($names as $name)
             <div data-asma-item x-show="filterName('{{ addslashes($name->latin) }}', '{{ addslashes($name->arti) }}', '{{ addslashes($name->arab) }}')" x-transition
                 @click="openId = {{ $name->id }}"
-                class="bg-white rounded-xl border p-2 flex flex-col justify-between shadow-xs transition duration-300 relative cursor-pointer select-none hover:shadow-md hover:scale-[1.01] overflow-hidden"
+                class="bg-white rounded-xl border p-2 flex flex-col justify-between shadow-sm transition duration-300 relative cursor-pointer select-none hover:shadow-md hover:scale-[1.01] overflow-hidden"
                 :class="activeHighlightId === {{ $name->urutan }} ? 'border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/10' : 'border-gray-100'">
                 
                 <!-- Card Header (Play Button & Number) -->
                 <div class="flex items-center justify-between mb-1.5 z-10">
                     <!-- Mini Play Button -->
                     <button @click.stop="playIndividual({{ $name->urutan }})" 
-                        class="w-5.5 h-5.5 rounded-full flex items-center justify-center shrink-0 border transition duration-300 focus:outline-none shadow-xs"
+                        class="w-5.5 h-5.5 rounded-full flex items-center justify-center shrink-0 border transition duration-300 focus:outline-none shadow-sm"
                         :class="playingIndividualId === {{ $name->urutan }} && individualPlaying 
                             ? 'bg-amber-400 border-amber-400 text-emerald-950 animate-pulse font-bold' 
                             : 'bg-emerald-50 border-emerald-100 text-emerald-700 hover:bg-emerald-100/80'">
@@ -206,7 +206,7 @@
                     </button>
 
                     <!-- Sequence Number -->
-                    <span class="text-[8px] font-extrabold text-gray-400 px-1 py-0.5 rounded bg-gray-50 border border-gray-100 leading-none">
+                    <span class="text-[10px] font-extrabold text-gray-400 px-1 py-0.5 rounded bg-gray-50 border border-gray-100 leading-none">
                         {{ $name->urutan }}
                     </span>
                 </div>
@@ -222,7 +222,7 @@
                 <!-- Text Info -->
                 <div class="text-center space-y-0.5">
                     <span class="text-[10px] font-black text-gray-900 block leading-tight truncate">{{ $name->latin }}</span>
-                    <p class="text-[8px] text-gray-500 font-semibold leading-tight line-clamp-1 truncate" title="{{ $name->arti }}">{{ $name->arti }}</p>
+                    <p class="text-[10px] text-gray-500 font-semibold leading-tight line-clamp-1 truncate" title="{{ $name->arti }}">{{ $name->arti }}</p>
                 </div>
             </div>
         @empty
@@ -273,7 +273,7 @@
         @touchmove.window="drag($event)"
         @mouseup.window="endDrag()"
         @touchend.window="endDrag()"
-        class="absolute inset-0 z-50 flex items-end justify-center bg-gray-900/60 backdrop-blur-xs" 
+        class="absolute inset-0 z-50 flex items-end justify-center bg-gray-900/60 backdrop-blur-sm" 
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
@@ -285,7 +285,7 @@
         <div x-show="openId !== null"
             x-ref="drawerCard"
             @click.outside="openId = null" 
-            class="bg-white rounded-t-3xl w-full p-6 pt-2 space-y-4 shadow-2xl border-t border-gray-150 relative transform transition-transform duration-300 flex flex-col max-h-[85vh]"
+            class="bg-white rounded-t-3xl w-full p-6 pt-2 space-y-4 shadow-2xl border-t border-gray-100 relative transform transition-transform duration-300 flex flex-col max-h-[85vh]"
             x-transition:enter="transition ease-out duration-300 transform"
             x-transition:enter-start="translate-y-full"
             x-transition:enter-end="translate-y-0"
@@ -320,7 +320,7 @@
 
                         <!-- Deskripsi -->
                         <div class="text-left bg-gray-50 p-4 rounded-2xl border border-gray-100">
-                            <span class="text-[9px] font-black text-gray-400 block uppercase tracking-wider mb-1">Khasiat & Penjelasan</span>
+                            <span class="text-[10px] font-black text-gray-400 block uppercase tracking-wider mb-1">Khasiat & Penjelasan</span>
                             <p class="text-xs text-gray-700 leading-relaxed">{{ $name->deskripsi }}</p>
                         </div>
                     </div>

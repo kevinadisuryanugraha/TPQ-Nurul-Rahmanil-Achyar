@@ -18,6 +18,7 @@ class AbsensiController extends Controller
         
         $attendanceRecords = Absensi::where('user_id', $student->id)
             ->whereBetween('tanggal', [$startOfMonth, $endOfMonth])
+            ->where('tanggal', '<=', now()->toDateString())
             ->orderBy('tanggal', 'desc')
             ->get();
 

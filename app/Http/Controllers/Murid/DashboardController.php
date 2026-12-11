@@ -29,6 +29,7 @@ class DashboardController extends Controller
         
         $attendanceRecords = Absensi::where('user_id', $student->id)
             ->whereBetween('tanggal', [$startOfMonth, $endOfMonth])
+            ->where('tanggal', '<=', now()->toDateString())
             ->get();
 
         $attendanceStats = [
@@ -40,15 +41,7 @@ class DashboardController extends Controller
         ];
 
         // Active Announcements
-        $announcements = Pengumuman::where('status', 'published')
-            ->where('tanggal_mulai', '<=', now())
-            ->where(function($q) {
-                $q->whereNull('tanggal_berakhir')->orWhere('tanggal_berakhir', '>=', now());
-            })
-            ->where(function($q) use ($student) {
-                $q->where('target_semua', true)
-                  ->orWhere('level_target_id', $student->current_level_id);
-            })
+        $announcements = Pengumuman::activeFor($student->current_level_id)
             ->latest()
             ->take(3)
             ->get();

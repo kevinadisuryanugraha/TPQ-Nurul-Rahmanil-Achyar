@@ -32,4 +32,12 @@ class PanduanPraktik extends Model
     {
         return $this->hasMany(LangkahPanduan::class, 'panduan_praktik_id')->orderBy('nomor_urut', 'asc');
     }
+
+    /**
+     * Label ramah baca untuk enum jenis_praktik (mis. SHOLAT_SUNNAH -> Sholat Sunnah).
+     */
+    public function getJenisPraktikLabelAttribute(): string
+    {
+        return \Illuminate\Support\Str::headline(strtolower($this->jenis_praktik));
+    }
 }

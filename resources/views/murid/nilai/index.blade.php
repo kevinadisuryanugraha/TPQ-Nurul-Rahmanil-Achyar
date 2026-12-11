@@ -24,7 +24,7 @@
         @endphp
         <div class="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
             <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-chart-line text-blue-500 text-xs"></i> 
+                <i class="fa-solid fa-chart-line text-emerald-600 text-xs"></i> 
                 Grafik Perkembangan Ujian Tulis
             </h4>
             <div style="height: 140px; width: 100%;">
@@ -34,20 +34,20 @@
     @endif
 
     <!-- Tab buttons -->
-    <div class="flex items-center space-x-1.5 bg-gray-150 p-1 rounded-2xl shrink-0">
-        <button @click="activeTab = 'baca'" :class="activeTab === 'baca' ? 'bg-white text-emerald-800 font-bold shadow-xs' : 'text-gray-500'"
+    <div class="flex items-center space-x-1.5 bg-gray-100 p-1 rounded-2xl shrink-0">
+        <button @click="activeTab = 'baca'" :class="activeTab === 'baca' ? 'bg-white text-emerald-800 font-bold shadow-sm' : 'text-gray-500'"
             class="flex-1 py-2 text-[10px] rounded-xl transition text-center focus:outline-none">
             Baca
         </button>
-        <button @click="activeTab = 'hafalan'" :class="activeTab === 'hafalan' ? 'bg-white text-emerald-800 font-bold shadow-xs' : 'text-gray-500'"
+        <button @click="activeTab = 'hafalan'" :class="activeTab === 'hafalan' ? 'bg-white text-emerald-800 font-bold shadow-sm' : 'text-gray-500'"
             class="flex-1 py-2 text-[10px] rounded-xl transition text-center focus:outline-none">
             Hafalan
         </button>
-        <button @click="activeTab = 'tulis'" :class="activeTab === 'tulis' ? 'bg-white text-emerald-800 font-bold shadow-xs' : 'text-gray-500'"
+        <button @click="activeTab = 'tulis'" :class="activeTab === 'tulis' ? 'bg-white text-emerald-800 font-bold shadow-sm' : 'text-gray-500'"
             class="flex-1 py-2 text-[10px] rounded-xl transition text-center focus:outline-none">
             Tulis
         </button>
-        <button @click="activeTab = 'praktik'" :class="activeTab === 'praktik' ? 'bg-white text-emerald-800 font-bold shadow-xs' : 'text-gray-500'"
+        <button @click="activeTab = 'praktik'" :class="activeTab === 'praktik' ? 'bg-white text-emerald-800 font-bold shadow-sm' : 'text-gray-500'"
             class="flex-1 py-2 text-[10px] rounded-xl transition text-center focus:outline-none">
             Ibadah
         </button>
@@ -56,8 +56,8 @@
     <!-- TAB BACA -->
     <div x-show="activeTab === 'baca'" class="space-y-3">
         @forelse($bacas as $baca)
-            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs flex items-start gap-4">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 font-extrabold flex items-center justify-center border border-emerald-100 shadow-xs text-sm shrink-0">
+            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 font-extrabold flex items-center justify-center border border-emerald-100 shadow-sm text-sm shrink-0">
                     {{ $baca->nilai }}
                 </div>
                 <div class="flex-1 min-w-0 space-y-1">
@@ -65,11 +65,11 @@
                         <h4 class="font-extrabold text-[11px] text-gray-900 truncate">
                             {{ $baca->surah_bacaan ? 'Al-Qur\'an: ' . $baca->surah_bacaan : 'Buku Iqra' }}
                         </h4>
-                        <span class="text-[8px] text-gray-400 shrink-0 font-semibold">{{ $baca->created_at->translatedFormat('d M Y') }}</span>
+                        <span class="text-[10px] text-gray-400 shrink-0 font-semibold">{{ $baca->created_at->translatedFormat('d M Y') }}</span>
                     </div>
                     
                     @if($baca->ayat_bacaan || $baca->jilid_halaman)
-                        <p class="text-[9px] text-emerald-800 font-bold">
+                        <p class="text-[10px] text-emerald-800 font-bold">
                             @if($baca->ayat_bacaan) Ayat: {{ $baca->ayat_bacaan }} &bull; @endif
                             @if($baca->jilid_halaman) Jilid/Hal: {{ $baca->jilid_halaman }} @endif
                         </p>
@@ -91,8 +91,8 @@
     <!-- TAB HAFALAN -->
     <div x-show="activeTab === 'hafalan'" class="space-y-3">
         @forelse($hafalans as $hafalan)
-            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs flex items-start gap-4">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-extrabold flex items-center justify-center border border-amber-100 shadow-xs text-sm shrink-0">
+            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-extrabold flex items-center justify-center border border-amber-100 shadow-sm text-sm shrink-0">
                     {{ $hafalan->nilai }}
                 </div>
                 <div class="flex-1 min-w-0 space-y-1">
@@ -100,10 +100,10 @@
                         <h4 class="font-extrabold text-[11px] text-gray-900 truncate">
                             {{ $hafalan->surah_hafalan ?? $hafalan->hadist_hafalan ?? $hafalan->doa_hafalan ?? 'Hafalan' }}
                         </h4>
-                        <span class="text-[8px] text-gray-400 shrink-0 font-semibold">{{ $hafalan->created_at->translatedFormat('d M Y') }}</span>
+                        <span class="text-[10px] text-gray-400 shrink-0 font-semibold">{{ $hafalan->created_at->translatedFormat('d M Y') }}</span>
                     </div>
                     
-                    <span class="text-[8px] bg-amber-50 border border-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                    <span class="text-[10px] bg-amber-50 border border-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">
                         {{ $hafalan->tipe_materi }}
                     </span>
 
@@ -123,15 +123,15 @@
     <!-- TAB TULIS -->
     <div x-show="activeTab === 'tulis'" class="space-y-3">
         @forelse($tulises as $tulis)
-            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs flex items-start gap-4">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 font-extrabold flex items-center justify-center border border-blue-100 shadow-xs text-sm shrink-0">
+            <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 font-extrabold flex items-center justify-center border border-amber-100 shadow-sm text-sm shrink-0">
                     {{ $tulis->nilai }}
                 </div>
                 <div class="flex-1 min-w-0 space-y-1">
                     <div class="flex items-center justify-between">
                         <h4 class="font-extrabold text-[11px] text-gray-900">
                             Predikat: 
-                            <strong class="text-blue-700 font-extrabold">
+                            <strong class="text-amber-700 font-extrabold">
                                 @if($tulis->nilai >= 85) A
                                 @elseif($tulis->nilai >= 75) B
                                 @elseif($tulis->nilai >= 60) C
@@ -139,7 +139,7 @@
                                 @endif
                             </strong>
                         </h4>
-                        <span class="text-[8px] text-gray-400 shrink-0 font-semibold">{{ $tulis->created_at->translatedFormat('d M Y') }}</span>
+                        <span class="text-[10px] text-gray-400 shrink-0 font-semibold">{{ $tulis->created_at->translatedFormat('d M Y') }}</span>
                     </div>
 
                     <p class="text-[10px] text-gray-500 leading-relaxed italic">
@@ -158,21 +158,21 @@
     <!-- TAB PRACTICAL IBADAH -->
     <div x-show="activeTab === 'praktik'" class="space-y-3" x-data="{ openDetailId: null }">
         @forelse($praktiks as $prk)
-            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-xs">
+            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
                 <!-- Header -->
                 <button @click="openDetailId = (openDetailId === {{ $prk->id }} ? null : {{ $prk->id }})"
                     class="w-full p-4 flex items-start gap-4 text-left focus:outline-none">
                     
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 font-extrabold flex items-center justify-center border border-rose-100 shadow-xs text-sm shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 font-extrabold flex items-center justify-center border border-rose-100 shadow-sm text-sm shrink-0">
                         {{ $prk->nilai }}
                     </div>
                     
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between">
                             <h4 class="font-extrabold text-[11px] text-gray-900 truncate leading-snug">{{ $prk->judul_praktik }}</h4>
-                            <span class="text-[8px] text-gray-400 font-semibold shrink-0">{{ $prk->created_at->translatedFormat('d M Y') }}</span>
+                            <span class="text-[10px] text-gray-400 font-semibold shrink-0">{{ $prk->created_at->translatedFormat('d M Y') }}</span>
                         </div>
-                        <span class="text-[8px] text-rose-700 font-bold block mt-0.5">Ketuk detail untuk checklist</span>
+                        <span class="text-[10px] text-rose-700 font-bold block mt-0.5">Ketuk detail untuk checklist</span>
                     </div>
                 </button>
 
@@ -181,16 +181,16 @@
                     class="bg-rose-50/10 p-4 border-t border-gray-50 space-y-3">
                     
                     <div>
-                        <span class="text-[9px] font-bold text-gray-400 block mb-1">Checklist Gerakan / Rukun:</span>
+                        <span class="text-[10px] font-bold text-gray-400 block mb-1">Checklist Gerakan / Rukun:</span>
                         <div class="grid grid-cols-2 gap-2">
                             @foreach($prk->komponenChecklist as $comp)
                                 <div class="flex items-center space-x-1.5">
                                     @if($comp->status_lulus)
                                         <i class="fa-solid fa-circle-check text-green-600 text-[10px]"></i>
-                                        <span class="text-[9px] text-gray-700 font-semibold">{{ $comp->nama_komponen }}</span>
+                                        <span class="text-[10px] text-gray-700 font-semibold">{{ $comp->nama_komponen }}</span>
                                     @else
                                         <i class="fa-solid fa-circle-xmark text-gray-300 text-[10px]"></i>
-                                        <span class="text-[9px] text-gray-400 line-through">{{ $comp->nama_komponen }}</span>
+                                        <span class="text-[10px] text-gray-400 line-through">{{ $comp->nama_komponen }}</span>
                                     @endif
                                 </div>
                             @endforeach
@@ -221,8 +221,8 @@
         
         // Gradient fill
         const gradient = ctx.createLinearGradient(0, 0, 0, 140);
-        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.22)'); // blue
-        gradient.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
+        gradient.addColorStop(0, 'rgba(5, 150, 105, 0.22)'); // emerald
+        gradient.addColorStop(1, 'rgba(5, 150, 105, 0.01)');
 
         new Chart(ctx, {
             type: 'line',
@@ -231,12 +231,12 @@
                 datasets: [{
                     label: 'Nilai Ujian',
                     data: @json($chartValues),
-                    borderColor: '#2563eb', // blue-600
+                    borderColor: '#059669', // emerald-600 (brand)
                     borderWidth: 2,
                     backgroundColor: gradient,
                     fill: true,
                     tension: 0.35,
-                    pointBackgroundColor: '#2563eb',
+                    pointBackgroundColor: '#059669',
                     pointBorderColor: '#ffffff',
                     pointBorderWidth: 1.5,
                     pointRadius: 4.5,

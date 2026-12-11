@@ -30,21 +30,21 @@
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
         </span>
         <input type="text" x-model="search" placeholder="Cari doa..." 
-            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-xs">
+            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-sm">
     </div>
 
     <!-- Category Tabs (Horizontal Scrollable) -->
     <div class="flex items-center space-x-2 overflow-x-auto pb-1 -mx-5 px-5 scrollbar-none">
         <button @click="activeCategory = 'Semua'" 
             :class="activeCategory === 'Semua' ? 'bg-emerald-800 text-white font-bold' : 'bg-white text-gray-500 border border-gray-100'"
-            class="px-4 py-1.5 rounded-full text-[10px] whitespace-nowrap shadow-xs transition">
+            class="px-4 py-1.5 rounded-full text-[10px] whitespace-nowrap shadow-sm transition">
             Semua
         </button>
         @foreach($categories as $cat)
             <button @click="activeCategory = '{{ $cat }}'" 
                 :class="activeCategory === '{{ $cat }}' ? 'bg-emerald-800 text-white font-bold' : 'bg-white text-gray-500 border border-gray-100'"
-                class="px-4 py-1.5 rounded-full text-[10px] whitespace-nowrap shadow-xs transition">
-                {{ $cat }}
+                class="px-4 py-1.5 rounded-full text-[10px] whitespace-nowrap shadow-sm transition">
+                {{ \Illuminate\Support\Str::headline(strtolower($cat)) }}
             </button>
         @endforeach
     </div>
@@ -53,18 +53,18 @@
     <div class="space-y-2">
         @forelse($doas as $doa)
             <div x-show="filterDua('{{ $doa->kategori }}', '{{ $doa->judul }}')" x-transition
-                class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-xs">
+                class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
                 
                 <!-- Card Header (Toggle Clickable) -->
                 <button @click="openDuaId = (openDuaId === {{ $doa->id }} ? null : {{ $doa->id }})"
                     class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
                     <div class="flex items-center space-x-3.5">
                         <span class="w-6 h-6 rounded-full bg-amber-50 border border-amber-100 text-amber-600 font-bold text-[10px] flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-star text-[8px]"></i>
+                            <i class="fa-solid fa-star text-[10px]"></i>
                         </span>
                         <div>
                             <h3 class="font-extrabold text-xs text-gray-900 leading-snug">{{ $doa->judul }}</h3>
-                            <span class="text-[8px] text-emerald-800 font-bold uppercase tracking-wider">{{ $doa->kategori }}</span>
+                            <span class="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">{{ $doa->kategori }}</span>
                         </div>
                     </div>
                     <i class="fa-solid text-[10px] text-gray-400 transition-transform duration-200"

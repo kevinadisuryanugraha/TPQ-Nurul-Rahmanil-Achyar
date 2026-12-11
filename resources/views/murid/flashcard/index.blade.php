@@ -80,13 +80,13 @@
     {{-- ===== DECK CARDS ===== --}}
     @php
         $themes = [
-            // bg-gradient-strip | card-bg | card-border | icon-bg | text | btn
+            // bg-gradient-strip | card-bg | card-border | icon-bg | text | btn  (keluarga palet brand: emerald/amber/teal/green)
             ['strip'=>'from-emerald-400 to-teal-500',   'bg'=>'bg-emerald-50', 'border'=>'border-emerald-200', 'icon'=>'bg-emerald-500',  'text'=>'text-emerald-900', 'btn'=>'bg-emerald-600 hover:bg-emerald-700'],
             ['strip'=>'from-amber-400  to-orange-400',  'bg'=>'bg-amber-50',   'border'=>'border-amber-200',   'icon'=>'bg-amber-500',    'text'=>'text-amber-900',  'btn'=>'bg-amber-500  hover:bg-amber-600'],
-            ['strip'=>'from-sky-400    to-blue-500',    'bg'=>'bg-sky-50',     'border'=>'border-sky-200',     'icon'=>'bg-sky-500',      'text'=>'text-sky-900',    'btn'=>'bg-sky-600    hover:bg-sky-700'],
-            ['strip'=>'from-rose-400   to-pink-500',    'bg'=>'bg-rose-50',    'border'=>'border-rose-200',    'icon'=>'bg-rose-500',     'text'=>'text-rose-900',   'btn'=>'bg-rose-500   hover:bg-rose-600'],
-            ['strip'=>'from-violet-400 to-purple-500',  'bg'=>'bg-violet-50',  'border'=>'border-violet-200',  'icon'=>'bg-violet-500',   'text'=>'text-violet-900', 'btn'=>'bg-violet-600 hover:bg-violet-700'],
-            ['strip'=>'from-teal-400   to-cyan-500',    'bg'=>'bg-teal-50',    'border'=>'border-teal-200',    'icon'=>'bg-teal-500',     'text'=>'text-teal-900',   'btn'=>'bg-teal-600   hover:bg-teal-700'],
+            ['strip'=>'from-emerald-500 to-emerald-700','bg'=>'bg-emerald-50', 'border'=>'border-emerald-200', 'icon'=>'bg-emerald-600',  'text'=>'text-emerald-900', 'btn'=>'bg-emerald-700 hover:bg-emerald-800'],
+            ['strip'=>'from-amber-500  to-amber-700',   'bg'=>'bg-amber-50',   'border'=>'border-amber-200',   'icon'=>'bg-amber-600',    'text'=>'text-amber-900',  'btn'=>'bg-amber-600  hover:bg-amber-700'],
+            ['strip'=>'from-teal-400   to-teal-600',    'bg'=>'bg-teal-50',    'border'=>'border-teal-200',    'icon'=>'bg-teal-500',     'text'=>'text-teal-900',   'btn'=>'bg-teal-600   hover:bg-teal-700'],
+            ['strip'=>'from-green-400  to-emerald-500', 'bg'=>'bg-green-50',   'border'=>'border-green-200',   'icon'=>'bg-green-500',    'text'=>'text-green-900',  'btn'=>'bg-green-600  hover:bg-green-700'],
         ];
 
         $sourceIcons = [
@@ -129,7 +129,7 @@
                         <div class="flex flex-col items-end gap-1.5">
                             @if($isRecommended)
                                 <span class="badge-pulse px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-400 text-white uppercase tracking-wide flex items-center gap-1 shadow-sm">
-                                    <i class="fa-solid fa-star text-[9px]"></i> Untukmu
+                                    <i class="fa-solid fa-star text-[10px]"></i> Untukmu
                                 </span>
                             @endif
                             <span class="text-[10px] font-bold text-gray-400 bg-white/80 px-2 py-0.5 rounded-full border border-gray-100">

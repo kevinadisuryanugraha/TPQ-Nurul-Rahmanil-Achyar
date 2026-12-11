@@ -13,7 +13,7 @@ class AsmaulHusnaController extends Controller
         $query = AsmaulHusna::where('is_active', true)->orderBy('urutan');
 
         if ($request->has('search') && $request->search !== '') {
-            $search = $request->search;
+            $search = addcslashes($request->search, '%_\\');
             $query->where(function ($q) use ($search) {
                 $q->where('latin', 'like', "%{$search}%")
                   ->orWhere('arti', 'like', "%{$search}%")

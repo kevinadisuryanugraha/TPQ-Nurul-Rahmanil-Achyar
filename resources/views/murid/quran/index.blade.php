@@ -22,10 +22,10 @@
         </span>
         <input type="text" name="search" value="{{ request('search') }}" 
             placeholder="Cari surah (misal: Al-Kahfi)..." 
-            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-xs">
+            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-sm">
         
         @if(request('search'))
-            <a href="{{ route('murid.quran.index') }}" class="absolute right-3.5 top-3.5 text-[9px] text-rose-500 font-bold hover:underline">
+            <a href="{{ route('murid.quran.index') }}" class="absolute right-3.5 top-3.5 text-[10px] text-rose-500 font-bold hover:underline">
                 Clear
             </a>
         @endif
@@ -35,7 +35,7 @@
     <div class="space-y-2">
         @forelse($surahs as $surah)
             <a href="{{ route('murid.quran.show', $surah->id) }}" 
-                class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between shadow-xs hover:border-emerald-300 transition duration-150">
+                class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between shadow-sm hover:border-emerald-300 transition duration-150">
                 
                 <div class="flex items-center space-x-3.5">
                     <!-- Surah number badge -->
@@ -45,7 +45,7 @@
                     
                     <div>
                         <h3 class="font-extrabold text-xs text-gray-900">{{ $surah->nama_latin }}</h3>
-                        <span class="text-[9px] text-gray-400">
+                        <span class="text-[10px] text-gray-400">
                             {{ $surah->arti }} &bull; {{ $surah->jumlah_ayat }} Ayat
                         </span>
                     </div>

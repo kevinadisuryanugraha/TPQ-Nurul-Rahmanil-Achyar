@@ -34,4 +34,20 @@ class Pengumuman extends Model
     {
         return $this->belongsTo(Level::class, 'level_target_id');
     }
+
+    /**
+     * Pengumuman aktif: published, sudah mulai, belum berakhir, dan target untuk level tertentu.
+     */
+    public function scopeActiveFor($query, ?int $levelId = null)
+    {
+        return $query->where('status', 'published')
+            ->where('tanggal_mulai', '<=', now())
+            ->where(function ($q) {
+                $q->whereNull('tanggal_berakhir')->orWhere('tanggal_berakhir', '>=', now());
+            })
+            ->where(function ($q) use ($levelId) {
+                $q->where('target_semua', true)
+                  ->orWhere('level_target_id', $levelId);
+            });
+    }
 }

@@ -18,7 +18,7 @@
     <!-- Announcement list -->
     <div class="space-y-4" x-data="{ openId: null }">
         @forelse($pengumumans as $ann)
-            <div class="bg-white rounded-3xl border border-gray-150 shadow-xs overflow-hidden">
+            <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
                 <!-- Title bar clickable to toggle -->
                 <button @click="openId = (openId === {{ $ann->id }} ? null : {{ $ann->id }})"
                     class="w-full p-5 text-left focus:outline-none flex justify-between items-start gap-3">
@@ -27,13 +27,13 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                             <h3 class="font-extrabold text-xs text-gray-900 leading-snug">{{ $ann->judul }}</h3>
                         </div>
-                        <div class="flex items-center space-x-2 text-[8px] text-gray-400 font-semibold pl-4">
+                        <div class="flex items-center space-x-2 text-[10px] text-gray-400 font-semibold pl-4">
                             <span>Oleh: {{ $ann->admin->nama ?? 'Ustadz' }}</span>
                             <span>&bull;</span>
                             <span>{{ \Carbon\Carbon::parse($ann->tanggal_mulai)->translatedFormat('d M Y') }}</span>
                         </div>
                     </div>
-                    <i class="fa-solid text-[9px] text-gray-400 mt-1 transition-transform duration-200"
+                    <i class="fa-solid text-[10px] text-gray-400 mt-1 transition-transform duration-200"
                         :class="openId === {{ $ann->id }} ? 'fa-chevron-up text-emerald-700' : 'fa-chevron-down'"></i>
                 </button>
 

@@ -23,6 +23,14 @@ class CeritaKisah extends Model
         return $this->belongsTo(Admin::class, 'admin_id');
     }
 
+    /**
+     * Label ramah baca untuk enum kategori (mis. KISAH_SAHABAT -> Kisah Sahabat).
+     */
+    public function getKategoriLabelAttribute(): string
+    {
+        return \Illuminate\Support\Str::headline(strtolower($this->kategori));
+    }
+
     public function levelTarget()
     {
         return $this->belongsTo(Level::class, 'level_target_id');

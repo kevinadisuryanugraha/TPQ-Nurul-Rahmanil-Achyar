@@ -253,24 +253,28 @@
             </p>
 
             <!-- XP Reward Banner -->
-            <div class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-3.5 py-1.5 rounded-full shadow-xs mb-6 select-none animate-bounce">
+            <div x-show="!alreadyToday" class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-3.5 py-1.5 rounded-full shadow-sm mb-6 select-none animate-bounce">
                 <i class="fa-solid fa-star text-xs animate-pulse"></i>
                 <span>KAMU DAPAT +10 XP!</span>
+            </div>
+            <div x-show="alreadyToday" x-cloak class="inline-flex items-center gap-1.5 bg-gray-100 text-gray-600 font-extrabold text-[11px] px-3.5 py-1.5 rounded-full mb-6 select-none">
+                <i class="fa-solid fa-circle-check text-xs"></i>
+                <span>Sesi dek ini sudah dihitung hari ini — kembali besok untuk XP lagi!</span>
             </div>
 
             <!-- New Badges Congratulation Banner -->
             <template x-if="newBadges && newBadges.length > 0">
-                <div class="mb-6 max-w-xs mx-auto p-4 bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-300 rounded-3xl space-y-3 shadow-xs">
+                <div class="mb-6 max-w-xs mx-auto p-4 bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-300 rounded-3xl space-y-3 shadow-sm">
                     <p class="text-[10px] text-amber-800 font-extrabold uppercase tracking-wider animate-pulse">🎉 Lencana Baru Didapatkan!</p>
                     <div class="flex flex-col gap-2">
                         <template x-for="badge in newBadges">
-                            <div class="flex items-center space-x-2 bg-white px-3 py-2.5 rounded-2xl shadow-xs border border-amber-200 text-left">
+                            <div class="flex items-center space-x-2 bg-white px-3 py-2.5 rounded-2xl shadow-sm border border-amber-200 text-left">
                                 <span class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center shrink-0">
                                     <i :class="badge.icon + ' text-sm'"></i>
                                 </span>
                                 <div>
                                     <h4 class="font-extrabold text-[10px] text-gray-900 leading-tight" x-text="badge.nama"></h4>
-                                    <p class="text-[8px] text-gray-500 leading-normal" x-text="badge.deskripsi"></p>
+                                    <p class="text-[10px] text-gray-500 leading-normal" x-text="badge.deskripsi"></p>
                                 </div>
                             </div>
                         </template>
@@ -311,6 +315,7 @@
             cards:        @json($cardsData),
             pointsEarned: 0,
             newBadges:    [],
+            alreadyToday: false,
 
             getBackContent() {
                 const back = this.cards[this.currentIndex].back || '';
@@ -352,6 +357,7 @@
                     if (data.success) {
                         this.pointsEarned = data.points_earned;
                         this.newBadges = data.new_badges;
+                        this.alreadyToday = !!data.already_completed_today;
                     }
                 })
                 .catch(err => console.error(err))

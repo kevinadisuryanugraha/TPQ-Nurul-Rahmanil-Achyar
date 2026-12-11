@@ -13,7 +13,7 @@ class DoaController extends Controller
         $query = Doa::where('is_active', true)->orderBy('kategori')->orderBy('urutan');
 
         if ($request->has('search') && $request->search !== '') {
-            $search = $request->search;
+            $search = addcslashes($request->search, '%_\\');
             $query->where(function($q) use ($search) {
                 $q->where('judul', 'like', "%{$search}%")
                   ->orWhere('terjemahan', 'like', "%{$search}%");

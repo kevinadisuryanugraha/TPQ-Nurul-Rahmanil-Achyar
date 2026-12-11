@@ -13,15 +13,7 @@ class PengumumanController extends Controller
         $student = auth()->user();
 
         $pengumumans = Pengumuman::with('admin')
-            ->where('status', 'published')
-            ->where('tanggal_mulai', '<=', now())
-            ->where(function($q) {
-                $q->whereNull('tanggal_berakhir')->orWhere('tanggal_berakhir', '>=', now());
-            })
-            ->where(function($q) use ($student) {
-                $q->where('target_semua', true)
-                  ->orWhere('level_target_id', $student->current_level_id);
-            })
+            ->activeFor($student->current_level_id)
             ->latest()
             ->get();
 

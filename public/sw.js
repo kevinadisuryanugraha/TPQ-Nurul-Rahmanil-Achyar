@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lms-tpq-cache-v2';
+const CACHE_NAME = 'lms-tpq-cache-v3';
 const OFFLINE_URL = '/offline';
 
 // Assets to precache
@@ -117,6 +117,34 @@ self.addEventListener('fetch', (event) => {
             return cachedResponse || caches.match(OFFLINE_URL);
           });
         })
+    );
+    return;
+  }
+
+  // 1b. CDN / API EKSTERNAL (fonts, FontAwesome, Chart.js, audio adzan, jadwal sholat)
+  // Stale-While-Revalidate: tampil instan dari cache, refresh di belakang; tetap terpakai saat offline.
+  const EXTERNAL_HOSTS = [
+    'fonts.googleapis.com',
+    'fonts.gstatic.com',
+    'cdnjs.cloudflare.com',
+    'www.islamcan.com',
+    'api.aladhan.com',
+  ];
+  if (EXTERNAL_HOSTS.includes(url.hostname)) {
+    event.respondWith(
+      caches.match(event.request).then((cachedResponse) => {
+        const fetchPromise = fetch(event.request)
+          .then((networkResponse) => {
+            if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+              const copy = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
+            return networkResponse;
+          })
+          .catch(() => cachedResponse || new Response('', { status: 408, statusText: 'Offline' }));
+
+        return cachedResponse || fetchPromise;
+      })
     );
     return;
   }

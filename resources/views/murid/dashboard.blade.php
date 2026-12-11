@@ -19,8 +19,8 @@
                     <span class="text-xs text-emerald-200 block font-medium">Assalamu'alaikum,</span>
                     <div class="flex items-center gap-2 mt-0.5">
                         <h2 class="font-extrabold text-base text-white leading-none">{{ $student->nama_lengkap }}</h2>
-                        <div class="bg-amber-400 text-emerald-950 font-extrabold text-[9px] px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs shrink-0 select-none">
-                            <i class="fa-solid fa-star text-[8px] animate-pulse"></i>
+                        <div class="bg-amber-400 text-emerald-950 font-extrabold text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm shrink-0 select-none">
+                            <i class="fa-solid fa-star text-[10px] animate-pulse"></i>
                             <span>{{ $student->points }} XP</span>
                         </div>
                     </div>
@@ -29,11 +29,11 @@
 
             <div class="pt-3 border-t border-emerald-800 flex items-center justify-between">
                 <div>
-                    <span class="text-[9px] text-emerald-300 block uppercase tracking-wider font-semibold">Level Saat Ini</span>
+                    <span class="text-[10px] text-emerald-300 block uppercase tracking-wider font-semibold">Level Saat Ini</span>
                     <span class="text-sm font-bold text-amber-300">{{ $student->currentLevel->nama ?? '-' }}</span>
                 </div>
                 <div class="text-right">
-                    <span class="text-[9px] text-emerald-300 block uppercase tracking-wider font-semibold">Tahun Ajaran</span>
+                    <span class="text-[10px] text-emerald-300 block uppercase tracking-wider font-semibold">Tahun Ajaran</span>
                     <span class="text-xs font-semibold text-white">{{ $appSettings['tahun_ajaran'] ?? '-' }}</span>
                 </div>
             </div>
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Prayer Times Widget -->
-    <div class="bg-white rounded-3xl border border-gray-150 p-5 shadow-sm space-y-4"
+    <div class="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm space-y-4"
          x-data="prayerTimesWidget()">
         
         <!-- Widget Header -->
@@ -52,7 +52,7 @@
                 </div>
                 <div>
                     <h4 class="font-extrabold text-xs text-gray-900 leading-none">Jadwal Shalat</h4>
-                    <span class="text-[9px] text-emerald-700 font-bold" x-text="locationName">Mendeteksi Lokasi...</span>
+                    <span class="text-[10px] text-emerald-700 font-bold" x-text="locationName">Mendeteksi Lokasi...</span>
                 </div>
             </div>
             <button @click="showLocationModal = true" class="text-[10px] text-gray-400 hover:text-emerald-700 font-bold flex items-center space-x-1 transition">
@@ -72,9 +72,9 @@
             <!-- Next Prayer Countdown -->
             <div class="bg-gradient-to-br from-emerald-50 to-emerald-100/50 rounded-2xl p-4 text-center border border-emerald-100 relative overflow-hidden">
                 <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-700 opacity-5 rounded-full"></div>
-                <span class="text-[9px] text-emerald-800 font-extrabold uppercase tracking-wider block" x-text="nextPrayer.name ? nextPrayer.name + ' Berikutnya' : 'Memuat...'"></span>
+                <span class="text-[10px] text-emerald-800 font-extrabold uppercase tracking-wider block" x-text="nextPrayer.name ? nextPrayer.name + ' Berikutnya' : 'Memuat...'"></span>
                 <span class="text-xl font-black text-emerald-950 block my-1" x-text="nextPrayer.countdownStr || '--:--:--'"></span>
-                <span class="text-[9px] text-gray-500 block" x-text="nextPrayer.timeStr ? 'Pukul ' + nextPrayer.timeStr : ''"></span>
+                <span class="text-[10px] text-gray-500 block" x-text="nextPrayer.timeStr ? 'Pukul ' + nextPrayer.timeStr : ''"></span>
             </div>
 
             <!-- Active Adzan Controller Banner -->
@@ -84,16 +84,16 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
                     </span>
-                    <span class="text-[9px] font-bold text-rose-900" x-text="'Adzan Kumandang: ' + adzanName"></span>
+                    <span class="text-[10px] font-bold text-rose-900" x-text="'Adzan Kumandang: ' + adzanName"></span>
                 </div>
-                <button @click="stopAdzan()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[9px] px-3 py-1 rounded-xl transition shadow-sm">
+                <button @click="stopAdzan()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[10px] px-3 py-1 rounded-xl transition shadow-sm">
                     <i class="fa-solid fa-stop mr-1"></i> Hentikan
                 </button>
             </div>
 
             <!-- Browser Blocked Autoplay Alert -->
             <div x-show="browserBlockedAdzan" class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center space-y-2 cursor-pointer transition hover:bg-amber-100" @click="playAdzanBypassed()">
-                <span class="text-[9px] font-bold text-amber-900 block flex items-center justify-center gap-1.5">
+                <span class="text-[10px] font-bold text-amber-900 block flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-circle-exclamation text-amber-600 animate-bounce"></i> 
                     <span x-text="adzanName === 'Pengujian Suara' ? 'Tes Adzan terblokir oleh browser. Ketuk di sini untuk memutar.' : 'Waktunya Shalat! Ketuk di sini untuk mengumandangkan Adzan.'"></span>
                 </span>
@@ -103,8 +103,8 @@
             <div class="grid grid-cols-3 gap-2.5 text-center">
                 <template x-for="(time, name) in prayerTimes" :key="name">
                     <div class="p-2.5 rounded-2xl border transition duration-300"
-                         :class="nextPrayer.name === translatePrayerName(name) ? 'bg-gradient-to-br from-emerald-800 to-emerald-950 text-white border-emerald-850 scale-[1.03] shadow-md font-bold' : 'bg-gray-50/70 text-gray-900 border-gray-100/80 hover:bg-gray-100/50'">
-                        <span class="text-[9px] uppercase tracking-wider block opacity-75" x-text="translatePrayerName(name)"></span>
+                         :class="nextPrayer.name === translatePrayerName(name) ? 'bg-gradient-to-br from-emerald-800 to-emerald-950 text-white border-emerald-700 scale-[1.03] shadow-md font-bold' : 'bg-gray-50/70 text-gray-900 border-gray-100/80 hover:bg-gray-100/50'">
+                        <span class="text-[10px] uppercase tracking-wider block opacity-75" x-text="translatePrayerName(name)"></span>
                         <span class="text-xs font-black block mt-1.5" x-text="time"></span>
                     </div>
                 </template>
@@ -114,7 +114,7 @@
             <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
                 <!-- Muadzin Selection -->
                 <div class="flex items-center space-x-1.5">
-                    <span class="text-[9px] font-bold text-gray-400 uppercase">Muadzin:</span>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase">Muadzin:</span>
                     <select x-model="muadzin" @change="saveSettings()" class="text-[10px] font-bold text-gray-700 bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-700">
                         <option value="makkah">Makkah</option>
                         <option value="madinah">Madinah</option>
@@ -125,7 +125,7 @@
 
                 <!-- Test and Mute Toggles -->
                 <div class="flex items-center space-x-2">
-                    <button @click="testAdzan()" class="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-lg transition" x-text="adzanPlaying ? 'Stop Tes' : 'Tes Adzan'">
+                    <button @click="testAdzan()" class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-lg transition" x-text="adzanPlaying ? 'Stop Tes' : 'Tes Adzan'">
                         Tes Adzan
                     </button>
                     <button @click="toggleMute()" class="w-7 h-7 rounded-lg flex items-center justify-center transition border"
@@ -137,7 +137,7 @@
         </div>
 
         <!-- Location Selection Modal (Alpine.js) -->
-        <div x-show="showLocationModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs" x-transition x-cloak>
+        <div x-show="showLocationModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm" x-transition x-cloak>
             <div @click.outside="showLocationModal = false" class="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-xl border border-gray-100">
                 <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                     <h3 class="font-extrabold text-sm text-gray-900">Pilih Wilayah / Kota</h3>
@@ -147,15 +147,19 @@
                 </div>
                 <div class="space-y-3">
                     <p class="text-[10px] text-gray-500 leading-normal">Pilih kota secara manual jika lokasi GPS Anda tidak terdeteksi dengan akurat atau diblokir oleh browser.</p>
+                    <div x-show="gpsNotice" x-cloak class="bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold px-3 py-2 rounded-xl flex items-start gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-500"></i>
+                        <span x-text="gpsNotice"></span>
+                    </div>
                     
-                    <button @click="requestGPSLocation()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center space-x-2 transition shadow-xs">
+                    <button @click="requestGPSLocation()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center space-x-2 transition shadow-sm">
                         <i class="fa-solid fa-crosshairs text-xs"></i>
                         <span>Gunakan Lokasi GPS Saya</span>
                     </button>
 
                     <div class="relative flex items-center justify-center my-3">
                         <span class="absolute w-full border-t border-gray-100"></span>
-                        <span class="relative bg-white px-3 text-[9px] font-bold text-gray-400 uppercase">Atau Pilih Kota</span>
+                        <span class="relative bg-white px-3 text-[10px] font-bold text-gray-400 uppercase">Atau Pilih Kota</span>
                     </div>
 
                     <select x-model="selectedCity" @change="selectManualCity()" class="w-full text-xs font-bold text-gray-700 bg-gray-50 border border-gray-200 rounded-xl p-3 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-50">
@@ -184,6 +188,7 @@
             longitude: null,
             locationName: 'Mendeteksi Lokasi...',
             showLocationModal: false,
+            gpsNotice: '',
             selectedCity: 'jakarta',
             prayerTimes: {},
             nextPrayer: {
@@ -282,7 +287,9 @@
                             if (fallbackSilently) {
                                 this.selectManualCity(true);
                             } else {
-                                alert('Gagal mendeteksi lokasi GPS. Silakan pilih Kota secara manual.');
+                                // Tanpa alert() (blokir rendering & tidak aksesibel): buka modal dengan pesan GPS
+                                this.gpsNotice = 'Gagal mendeteksi lokasi GPS. Silakan pilih Kota secara manual.';
+                                this.showLocationModal = true;
                             }
                         },
                         { timeout: 8000 }
@@ -560,7 +567,7 @@
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Al-Qur'an</h4>
-                    <span class="text-[9px] text-gray-400">114 Surah</span>
+                    <span class="text-[10px] text-gray-400">114 Surah</span>
                 </div>
             </a>
 
@@ -571,51 +578,51 @@
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Doa Harian</h4>
-                    <span class="text-[9px] text-gray-400">Kumpulan Doa</span>
+                    <span class="text-[10px] text-gray-400">Kumpulan Doa</span>
                 </div>
             </a>
 
             <!-- Hadist -->
             <a href="{{ route('murid.hadist.index') }}" class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-3 hover:shadow transition">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
                     <i class="fa-solid fa-quote-left"></i>
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Hadist Pilihan</h4>
-                    <span class="text-[9px] text-gray-400">Hadist Pendek</span>
+                    <span class="text-[10px] text-gray-400">Hadist Pendek</span>
                 </div>
             </a>
 
             <!-- Cerita -->
             <a href="{{ route('murid.cerita.index') }}" class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-3 hover:shadow transition">
-                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
                     <i class="fa-solid fa-feather-pointed"></i>
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Cerita Kisah</h4>
-                    <span class="text-[9px] text-gray-400">Kisah Islami</span>
+                    <span class="text-[10px] text-gray-400">Kisah Islami</span>
                 </div>
             </a>
 
             <!-- Asmaul Husna -->
             <a href="{{ route('murid.asmaul-husna.index') }}" class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-3 hover:shadow transition">
-                <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
                     <i class="fa-solid fa-kaaba"></i>
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Asmaul Husna</h4>
-                    <span class="text-[9px] text-gray-400">99 Nama Allah</span>
+                    <span class="text-[10px] text-gray-400">99 Nama Allah</span>
                 </div>
             </a>
 
             <!-- Panduan -->
             <a href="{{ route('murid.panduan.index') }}" class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-3 hover:shadow transition">
-                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
                     <i class="fa-solid fa-compass"></i>
                 </div>
                 <div>
                     <h4 class="font-bold text-xs text-gray-900 leading-tight">Panduan Praktik</h4>
-                    <span class="text-[9px] text-gray-400">Wudhu & Shalat</span>
+                    <span class="text-[10px] text-gray-400">Wudhu & Shalat</span>
                 </div>
             </a>
         </div>
@@ -633,7 +640,7 @@
                 <span class="text-2xl font-extrabold text-emerald-800">{{ $percent }}%</span>
                 <span class="text-[10px] text-gray-500">kehadiran</span>
             </div>
-            <div class="text-[9px] text-gray-500 flex justify-between pt-2 border-t border-gray-50">
+            <div class="text-[10px] text-gray-500 flex justify-between pt-2 border-t border-gray-50">
                 <span>Hadir: <strong>{{ $attendanceStats['hadir'] }}</strong></span>
                 <span>Absen: <strong class="text-rose-600">{{ $attendanceStats['alpha'] }}</strong></span>
             </div>
@@ -646,7 +653,7 @@
                 <span class="text-2xl font-extrabold text-amber-500">{{ $latestBaca->nilai ?? '-' }}</span>
                 <span class="text-[10px] text-gray-500">predikat</span>
             </div>
-            <div class="text-[9px] text-gray-500 truncate pt-2 border-t border-gray-50 font-semibold text-emerald-800">
+            <div class="text-[10px] text-gray-500 truncate pt-2 border-t border-gray-50 font-semibold text-emerald-800">
                 @if($latestBaca)
                     {{ $latestBaca->surah_bacaan ?? 'Iqra Hal ' . $latestBaca->jilid_halaman }}
                 @else
@@ -672,7 +679,7 @@
                     @endphp
                     <div class="flex flex-col items-center text-center space-y-1 relative" x-data="{ open: false }">
                         <button type="button" @click="open = !open" 
-                                class="w-12 h-12 rounded-full flex items-center justify-center border-2 transition duration-300 relative focus:outline-none {{ $isEarned ? 'bg-gradient-to-br from-amber-50 to-amber-100 border-amber-400 shadow-xs scale-105' : 'bg-gray-50 border-gray-150 grayscale opacity-45' }}">
+                                class="w-12 h-12 rounded-full flex items-center justify-center border-2 transition duration-300 relative focus:outline-none {{ $isEarned ? 'bg-gradient-to-br from-amber-50 to-amber-100 border-amber-400 shadow-sm scale-105' : 'bg-gray-50 border-gray-100 grayscale opacity-45' }}">
                             @if($isEarned)
                                 <i class="{{ $bdg->icon }} text-base"></i>
                                 <!-- Sparkle effect -->
@@ -681,16 +688,16 @@
                                 <i class="fa-solid fa-lock text-gray-300 text-xs"></i>
                             @endif
                         </button>
-                        <span class="text-[8px] font-extrabold {{ $isEarned ? 'text-emerald-800' : 'text-gray-400' }} truncate max-w-full leading-tight select-none">
+                        <span class="text-[10px] font-extrabold {{ $isEarned ? 'text-emerald-800' : 'text-gray-400' }} truncate max-w-full leading-tight select-none">
                             {{ $bdg->nama }}
                         </span>
                         
                         <!-- Interactive Tooltip (Alpine.js) -->
                         <div x-show="open" @click.outside="open = false" x-transition.opacity
-                             class="absolute z-20 top-14 w-28 p-2 bg-gray-900 text-white rounded-xl shadow-md text-[9px] leading-normal text-center font-medium">
+                             class="absolute z-20 top-14 w-28 p-2 bg-gray-900 text-white rounded-xl shadow-md text-[10px] leading-normal text-center font-medium">
                             <strong>{{ $bdg->nama }}</strong>
-                            <p class="text-gray-300 mt-0.5 text-[8px]">{{ $bdg->deskripsi }}</p>
-                            <p class="mt-1 font-bold text-[8px] {{ $isEarned ? 'text-amber-300' : 'text-rose-300' }}">
+                            <p class="text-gray-300 mt-0.5 text-[10px]">{{ $bdg->deskripsi }}</p>
+                            <p class="mt-1 font-bold text-[10px] {{ $isEarned ? 'text-amber-300' : 'text-rose-300' }}">
                                 {{ $isEarned ? 'Sudah Didapat!' : 'Belum Terbuka' }}
                             </p>
                         </div>
@@ -708,10 +715,10 @@
         </div>
         <div class="space-y-3">
             @forelse($announcements as $ann)
-                <div class="bg-white rounded-2xl border border-gray-150 p-4 shadow-xs relative overflow-hidden">
+                <div class="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm relative overflow-hidden">
                     <span class="absolute top-0 left-0 w-1.5 h-full bg-emerald-700"></span>
                     <h4 class="font-bold text-xs text-gray-900 leading-snug">{{ $ann->judul }}</h4>
-                    <span class="text-[8px] text-gray-400 block mt-0.5 mb-2">{{ \Carbon\Carbon::parse($ann->tanggal_mulai)->translatedFormat('d M Y') }}</span>
+                    <span class="text-[10px] text-gray-400 block mt-0.5 mb-2">{{ \Carbon\Carbon::parse($ann->tanggal_mulai)->translatedFormat('d M Y') }}</span>
                     <div class="text-[10px] text-gray-600 line-clamp-2 leading-relaxed">
                         {!! strip_tags($ann->isi) !!}
                     </div>

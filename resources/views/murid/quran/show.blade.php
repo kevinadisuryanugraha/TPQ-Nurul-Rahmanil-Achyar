@@ -275,8 +275,8 @@
         </a>
 
         <!-- Font size togglers -->
-        <div class="flex items-center space-x-1.5 bg-white border border-gray-200 px-2 py-1 rounded-xl shadow-xs shrink-0">
-            <span class="text-[9px] text-gray-400 font-bold pr-1">Ukuran:</span>
+        <div class="flex items-center space-x-1.5 bg-white border border-gray-200 px-2 py-1 rounded-xl shadow-sm shrink-0">
+            <span class="text-[10px] text-gray-400 font-bold pr-1">Ukuran:</span>
             <button @click="arabicSize = 'text-xl'" :class="arabicSize === 'text-xl' ? 'bg-emerald-700 text-white' : 'text-gray-500'" class="w-6 h-6 rounded-lg text-xs font-bold transition">A-</button>
             <button @click="arabicSize = 'text-2xl'" :class="arabicSize === 'text-2xl' ? 'bg-emerald-700 text-white' : 'text-gray-500'" class="w-6 h-6 rounded-lg text-xs font-bold transition">A</button>
             <button @click="arabicSize = 'text-3xl'" :class="arabicSize === 'text-3xl' ? 'bg-emerald-700 text-white' : 'text-gray-500'" class="w-6 h-6 rounded-lg text-xs font-bold transition">A+</button>
@@ -300,7 +300,7 @@
     </div>
 
     <!-- Full Surah Audio Player Panel -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-xs p-4 space-y-3">
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 space-y-3">
 
         <!-- Header -->
         <div class="flex items-center justify-between">
@@ -310,17 +310,17 @@
                 </div>
                 <span class="text-xs font-bold text-gray-800">Dengarkan Surah</span>
             </div>
-            <span x-show="playlistLoading" class="text-[9px] text-emerald-600 font-medium animate-pulse">
+            <span x-show="playlistLoading" class="text-[10px] text-emerald-600 font-medium animate-pulse">
                 <i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Memuat...
             </span>
-            <span x-show="!playlistLoading && activeAyah" class="text-[9px] font-semibold text-emerald-700">
+            <span x-show="!playlistLoading && activeAyah" class="text-[10px] font-semibold text-emerald-700">
                 Ayat <span x-text="activeAyah"></span> / {{ $surah->jumlah_ayat }}
             </span>
         </div>
 
         <!-- Pilih Qari -->
         <div>
-            <label class="text-[9px] text-gray-400 font-semibold uppercase tracking-wider block mb-1">Pilih Qari</label>
+            <label class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider block mb-1">Pilih Qari</label>
             <select
                 x-model="qari"
                 @change="changeQari({{ $surah->id }})"
@@ -346,7 +346,7 @@
                     :style="'width: ' + progressPercent() + '%'"
                 ></div>
             </div>
-            <div class="flex justify-between text-[9px] text-gray-400 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-400 font-mono">
                 <span x-text="fmtTime(currentTimeSec)">0:00</span>
                 <span x-text="fmtTime(durationSec)">0:00</span>
             </div>
@@ -388,12 +388,12 @@
                 type="button"
                 @click="loopSurah = !loopSurah; if(surahAudio) surahAudio.loop = loopSurah"
                 :class="loopSurah ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500'"
-                class="flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[9px] font-semibold transition"
+                class="flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold transition"
             >
-                <i class="fa-solid fa-repeat text-[9px]"></i>
+                <i class="fa-solid fa-repeat text-[10px]"></i>
                 <span>Ulangi</span>
             </button>
-            <span class="text-[9px] text-gray-400 italic">Highlight otomatis per ayat</span>
+            <span class="text-[10px] text-gray-400 italic">Highlight otomatis per ayat</span>
         </div>
     </div>
 
@@ -402,7 +402,7 @@
         @foreach($surah->ayats as $ayat)
             <div
                 id="ayah-{{ $ayat->nomor_ayat }}"
-                class="bg-white rounded-2xl p-5 border shadow-xs space-y-4 transition-all duration-300"
+                class="bg-white rounded-2xl p-5 border shadow-sm space-y-4 transition-all duration-300"
                 :class="activeAyah === {{ $ayat->nomor_ayat }}
                     ? 'border-emerald-400 bg-emerald-50 border-l-4'
                     : 'border-gray-100'"
@@ -427,13 +427,13 @@
                         <button type="button"
                                 @click="toggleAudio({{ $surah->id }}, {{ $ayat->nomor_ayat }})"
                                 class="w-6 h-6 rounded-full bg-emerald-50 text-emerald-850 flex items-center justify-center hover:bg-emerald-100 transition shrink-0 select-none">
-                            <i class="fa-solid text-[9px] pointer-events-none"
+                            <i class="fa-solid text-[10px] pointer-events-none"
                                :class="playingId === '{{ $surah->id }}_{{ $ayat->nomor_ayat }}' ? 'fa-pause text-amber-500' : 'fa-play'"></i>
                         </button>
                     </div>
 
                     <div class="flex space-x-2">
-                        <span class="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">Surah {{ $surah->id }}:{{ $ayat->nomor_ayat }}</span>
+                        <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Surah {{ $surah->id }}:{{ $ayat->nomor_ayat }}</span>
                     </div>
                 </div>
 
@@ -470,7 +470,7 @@
         class="fixed bottom-[74px] left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 z-40"
         style="max-width: 440px;"
     >
-        <div class="bg-white/95 backdrop-blur-md border border-gray-150 rounded-2xl shadow-xl p-3 relative overflow-hidden flex items-center justify-between animate-fade-in">
+        <div class="bg-white/95 backdrop-blur-md border border-gray-100 rounded-2xl shadow-xl p-3 relative overflow-hidden flex items-center justify-between animate-fade-in">
             <!-- Progress Bar Tipis di Atas Card -->
             <div
                 class="absolute top-0 left-0 right-0 h-1 cursor-pointer"
@@ -490,7 +490,7 @@
                 <h4 class="text-xs font-extrabold text-gray-900 truncate">
                     {{ $surah->nama_latin }}
                 </h4>
-                <p class="text-[9px] text-gray-500 font-medium">
+                <p class="text-[10px] text-gray-500 font-medium">
                     Qari: <span x-text="qariList.find(q => q.value === qari)?.label.split(' ').pop() || ''"></span> &bull; Ayat <span x-text="activeAyah"></span>
                 </p>
             </div>

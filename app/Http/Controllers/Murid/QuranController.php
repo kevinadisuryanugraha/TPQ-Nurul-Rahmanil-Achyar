@@ -13,7 +13,7 @@ class QuranController extends Controller
         $query = Surah::orderBy('id', 'asc');
 
         if ($request->has('search') && $request->search !== '') {
-            $search = $request->search;
+            $search = addcslashes($request->search, '%_\\');
             $query->where(function($q) use ($search) {
                 $q->where('nama_latin', 'like', "%{$search}%")
                   ->orWhere('nama_indonesia', 'like', "%{$search}%");

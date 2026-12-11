@@ -20,14 +20,14 @@
             <span>Kembali ke Panduan</span>
         </a>
         
-        <span class="text-[9px] bg-rose-50 text-rose-800 border border-rose-100 font-bold px-2 py-0.5 rounded uppercase">
-            {{ $panduan->jenis_praktik }}
+        <span class="text-[10px] bg-rose-50 text-rose-800 border border-rose-100 font-bold px-2 py-0.5 rounded uppercase">
+            {{ $panduan->jenis_praktik_label }}
         </span>
     </div>
 
     <!-- Active Step Slider Box -->
     @if($panduan->langkahs->count() > 0)
-        <div class="bg-white rounded-3xl overflow-hidden border border-gray-150 shadow-xs flex flex-col justify-between min-h-[400px]">
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm flex flex-col justify-between min-h-[400px]">
             
             <!-- Progress Line -->
             <div class="w-full bg-gray-100 h-1.5 shrink-0">
@@ -46,7 +46,7 @@
                             @else
                                 <div class="text-center text-gray-300">
                                     <i class="fa-solid fa-compass text-5xl text-rose-200 mb-2"></i>
-                                    <p class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Ilustrasi Belum Tersedia</p>
+                                    <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Ilustrasi Belum Tersedia</p>
                                 </div>
                             @endif
                         </div>
@@ -54,7 +54,7 @@
                         <!-- Step Info -->
                         <div class="space-y-2">
                             <div class="flex items-center space-x-2">
-                                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] flex items-center justify-center border border-emerald-200 shadow-xs shrink-0">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] flex items-center justify-center border border-emerald-200 shadow-sm shrink-0">
                                     {{ $langkah->nomor_urut }}
                                 </span>
                                 <h3 class="font-extrabold text-xs text-gray-900 leading-snug">{{ $langkah->judul_langkah }}</h3>
@@ -76,7 +76,7 @@
                     <span>Sebelumnya</span>
                 </button>
 
-                <span class="text-[9px] text-gray-500 font-bold">
+                <span class="text-[10px] text-gray-500 font-bold">
                     Langkah <span x-text="activeStep + 1" class="text-emerald-700 font-extrabold"></span> dari <span x-text="totalSteps" class="font-extrabold"></span>
                 </span>
 

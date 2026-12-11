@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#064e3b">
     <title>@yield('title') - LMS TPQ</title>
     <!-- Manifest & Icons for PWA -->
@@ -12,7 +12,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -21,7 +21,7 @@
     
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Manrope', sans-serif;
             background-color: #f0f4f1;
             /* Prevent bounce scrolling on mobile iOS */
             position: fixed;
@@ -40,7 +40,7 @@
             background-color: #f7faf8;
             box-shadow: 0 0 25px rgba(0,0,0,0.08);
             display: flex;
-            flex-direction: flex-col;
+            flex-direction: column;
             position: relative;
             overflow: hidden;
         }
@@ -77,7 +77,7 @@
                     <h1 class="font-bold text-sm leading-none tracking-wide text-amber-300">
                         {{ $appSettings['nama_tpq'] ?? 'TPQ Al-Istiqomah' }}
                     </h1>
-                    <span class="text-[9px] font-medium text-emerald-200">Portal Santri</span>
+                    <span class="text-[10px] font-medium text-emerald-200">Portal Santri</span>
                 </div>
             </div>
 
@@ -87,15 +87,7 @@
                     <i class="fa-solid fa-bell text-lg"></i>
                     @php
                         // Check if there are active announcements for student
-                        $activeAnnCount = \App\Models\Pengumuman::where('status', 'published')
-                            ->where('tanggal_mulai', '<=', now())
-                            ->where(function($q) {
-                                $q->whereNull('tanggal_berakhir')->orWhere('tanggal_berakhir', '>=', now());
-                            })
-                            ->where(function($q) {
-                                $q->where('target_semua', true)
-                                  ->orWhere('level_target_id', auth()->user()->current_level_id);
-                            })->count();
+                        $activeAnnCount = \App\Models\Pengumuman::activeFor(auth()->user()->current_level_id)->count();
                     @endphp
                     @if($activeAnnCount > 0)
                         <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-amber-400 border border-emerald-900 rounded-full"></span>
@@ -136,7 +128,7 @@
                 <span class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-mosque"></i></span>
                 <div>
                     <h4 class="font-bold text-xs text-amber-300">Instal Aplikasi TPQ</h4>
-                    <p class="text-[9px] text-emerald-200 leading-tight">Gunakan offline dan akses lebih cepat dari HP Anda!</p>
+                    <p class="text-[10px] text-emerald-200 leading-tight">Gunakan offline dan akses lebih cepat dari HP Anda!</p>
                 </div>
             </div>
             <div class="flex items-center space-x-2 shrink-0">
@@ -150,37 +142,37 @@
             <!-- Home -->
             <a href="{{ route('murid.dashboard') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.dashboard') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-house text-lg mb-1"></i>
-                <span class="text-[9px]">Beranda</span>
+                <span class="text-[10px]">Beranda</span>
             </a>
             
             <!-- Quran -->
             <a href="{{ route('murid.quran.index') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.quran.*') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-book-open text-lg mb-1"></i>
-                <span class="text-[9px]">Al-Qur'an</span>
+                <span class="text-[10px]">Al-Qur'an</span>
             </a>
 
             <!-- Doa / Hadist -->
             <a href="{{ route('murid.doa.index') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.doa.*') || request()->routeIs('murid.hadist.*') || request()->routeIs('murid.cerita.*') || request()->routeIs('murid.panduan.*') || request()->routeIs('murid.asmaul-husna.*') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-compass text-lg mb-1"></i>
-                <span class="text-[9px]">Perpustakaan</span>
+                <span class="text-[10px]">Perpustakaan</span>
             </a>
 
             <!-- Latihan / Flashcards -->
             <a href="{{ route('murid.flashcard.index') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.flashcard.*') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-clone text-lg mb-1"></i>
-                <span class="text-[9px]">Latihan</span>
+                <span class="text-[10px]">Latihan</span>
             </a>
 
             <!-- Grades / Nilai -->
             <a href="{{ route('murid.nilai.index') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.nilai.index') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-star text-lg mb-1"></i>
-                <span class="text-[9px]">Nilaiku</span>
+                <span class="text-[10px]">Nilaiku</span>
             </a>
 
             <!-- Attendance -->
             <a href="{{ route('murid.absensi.index') }}" class="flex flex-col items-center justify-center flex-1 py-1 {{ request()->routeIs('murid.absensi.index') ? 'text-emerald-700 font-bold' : 'text-gray-400 hover:text-gray-600' }}">
                 <i class="fa-solid fa-calendar-check text-lg mb-1"></i>
-                <span class="text-[9px]">Absensi</span>
+                <span class="text-[10px]">Absensi</span>
             </a>
         </nav>
     </div>
@@ -231,7 +223,9 @@
             });
         }
     </script>
-    <!-- Chart.js CDN -->
+    <!-- Chart.js CDN: hanya dimuat di halaman nilai (grafik perkembangan) -->
+    @if(request()->routeIs('murid.nilai.*'))
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    @endif
 </body>
 </html>

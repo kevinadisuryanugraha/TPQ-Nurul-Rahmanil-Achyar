@@ -149,4 +149,82 @@ class FlashcardTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Soal 1');
     }
+
+    // =====================
+    // ANTI-FARMING XP TESTS
+    // =====================
+
+    public function test_finish_awards_points_once_per_deck_per_day(): void
+    {
+        $deck = FlashcardDeck::create([
+            'nama' => 'Dek Farming',
+            'source_type' => 'custom',
+            'is_active' => true,
+        ]);
+
+        FlashcardItem::create([
+            'deck_id' => $deck->id,
+            'front_content' => 'S1',
+            'back_content' => 'J1',
+            'urutan' => 1,
+        ]);
+
+        $initialPoints = $this->student->points;
+
+        // Selesai pertama hari ini: dapat 10 XP
+        $this->actingAs($this->student, 'web')
+            ->post(route('murid.flashcard.finish', $deck->id))
+            ->assertStatus(200)
+            ->assertJson([
+                'success' => true,
+                'points_earned' => 10,
+            ]);
+
+        $this->student->refresh();
+        $this->assertEquals($initialPoints + 10, $this->student->points);
+
+        // Selesai kedua di hari yang sama: 0 XP (anti-farming)
+        $this->actingAs($this->student, 'web')
+            ->post(route('murid.flashcard.finish', $deck->id))
+            ->assertStatus(200)
+            ->assertJson([
+                'success' => true,
+                'points_earned' => 0,
+                'already_completed_today' => true,
+            ]);
+
+        $this->student->refresh();
+        $this->assertEquals($initialPoints + 10, $this->student->points);
+        $this->assertDatabaseCount('flashcard_completions', 1);
+    }
+
+    public function test_finish_allows_points_again_next_day(): void
+    {
+        $deck = FlashcardDeck::create([
+            'nama' => 'Dek Harian',
+            'source_type' => 'custom',
+            'is_active' => true,
+        ]);
+
+        // Completion kemarin
+        \App\Models\FlashcardCompletion::create([
+            'user_id' => $this->student->id,
+            'flashcard_deck_id' => $deck->id,
+            'completed_at' => now()->subDay()->toDateString(),
+        ]);
+
+        $initialPoints = $this->student->points;
+
+        $this->actingAs($this->student, 'web')
+            ->post(route('murid.flashcard.finish', $deck->id))
+            ->assertStatus(200)
+            ->assertJson([
+                'success' => true,
+                'points_earned' => 10,
+            ]);
+
+        $this->student->refresh();
+        $this->assertEquals($initialPoints + 10, $this->student->points);
+        $this->assertDatabaseCount('flashcard_completions', 2);
+    }
 }

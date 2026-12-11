@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Murid;
 
 use App\Http\Controllers\Controller;
+use App\Models\FlashcardCompletion;
 use App\Models\FlashcardDeck;
 use App\Models\Doa;
 use App\Models\Hadist;
@@ -46,8 +47,9 @@ class FlashcardController extends Controller
                 ];
             }
         } elseif ($deck->source_type === 'system_quran') {
-            // Get 10 surahs starting from short ones (Juz 30 surahs like Al-Fatihah, An-Nas, Al-Falaq)
-            $surahs = Surah::orderBy('id', 'desc')->take(10)->get();
+            // Surat pendek Juz 30 pilihan + Al-Fatihah (12 kartu, urut nomor surah)
+            $surahs = Surah::whereIn('id', [1, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114])
+                ->orderBy('id', 'asc')->get();
             foreach ($surahs as $surah) {
                 $cardsData[] = [
                     'front' => "Surat " . $surah->nama_latin . " (" . $surah->nama_indonesia . ")\n\nArti Nama:\n" . $surah->arti,
@@ -75,6 +77,29 @@ class FlashcardController extends Controller
     {
         $deck = FlashcardDeck::where('id', $id)->where('is_active', true)->firstOrFail();
         $student = auth()->user();
+
+        // Anti-farming: XP hanya sekali per deck per hari.
+        // whereBetween aman utk MySQL & SQLite (kolom date bisa tersimpan sebagai datetime).
+        $alreadyToday = FlashcardCompletion::where('user_id', $student->id)
+            ->where('flashcard_deck_id', $deck->id)
+            ->whereBetween('completed_at', [now()->startOfDay(), now()->endOfDay()])
+            ->exists();
+
+        if ($alreadyToday) {
+            return response()->json([
+                'success' => true,
+                'points_earned' => 0,
+                'total_points' => $student->points,
+                'new_badges' => [],
+                'already_completed_today' => true,
+            ]);
+        }
+
+        FlashcardCompletion::create([
+            'user_id' => $student->id,
+            'flashcard_deck_id' => $deck->id,
+            'completed_at' => now()->toDateString(),
+        ]);
 
         // 1. Increment completions
         $student->increment('flashcard_completions_count');

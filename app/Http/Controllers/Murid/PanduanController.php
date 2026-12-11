@@ -11,7 +11,7 @@ class PanduanController extends Controller
     public function index(Request $request)
     {
         $student = auth()->user();
-        $userUrutan = $student->currentLevel->urutan;
+        $userUrutan = $student->currentLevel?->urutan ?? 0;
 
         $query = PanduanPraktik::with('langkahs')
             ->where('status', 'published')
@@ -23,7 +23,7 @@ class PanduanController extends Controller
             });
 
         if ($request->has('search') && $request->search !== '') {
-            $query->where('judul', 'like', "%{$request->search}%");
+            $query->where('judul', 'like', '%'.addcslashes($request->search, '%_\\').'%');
         }
 
         $panduans = $query->latest()->get();
@@ -34,7 +34,7 @@ class PanduanController extends Controller
     public function show($id)
     {
         $student = auth()->user();
-        $userUrutan = $student->currentLevel->urutan;
+        $userUrutan = $student->currentLevel?->urutan ?? 0;
 
         $panduan = PanduanPraktik::with(['langkahs' => function($q) {
                 $q->orderBy('nomor_urut', 'asc');

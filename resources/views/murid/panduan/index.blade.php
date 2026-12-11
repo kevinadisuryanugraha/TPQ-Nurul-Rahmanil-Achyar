@@ -6,7 +6,7 @@
 <div class="px-5 py-6 space-y-5" x-data="{ search: '' }">
     <!-- Header Title -->
     <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-lg shadow-md">
             <i class="fa-solid fa-compass"></i>
         </div>
         <div>
@@ -21,7 +21,7 @@
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
         </span>
         <input type="text" x-model="search" placeholder="Cari panduan (misal: wudhu)..." 
-            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-xs">
+            class="pl-10 pr-4 py-2.5 w-full bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-xs shadow-sm">
     </div>
 
     <!-- Guides List -->
@@ -29,25 +29,24 @@
         @forelse($panduans as $panduan)
             <a href="{{ route('murid.panduan.show', $panduan->id) }}"
                 x-show="search === '' || '{{ strtolower($panduan->judul) }}'.includes(search.toLowerCase()) || '{{ strtolower($panduan->jenis_praktik) }}'.includes(search.toLowerCase())" x-transition
-                class="bg-white rounded-2xl border border-gray-150 overflow-hidden shadow-xs block hover:border-emerald-300 transition duration-150">
+                class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm block hover:border-emerald-300 transition duration-150">
                 
                 <!-- Cover Image -->
                 @if($panduan->cover_image)
                     <img src="{{ $panduan->cover_image }}" alt="{{ $panduan->judul }}" class="w-full h-36 object-cover">
                 @else
-                    <div class="w-full h-28 bg-gradient-to-br from-rose-800 to-rose-950 flex flex-col items-center justify-center text-white relative">
+                    <div class="w-full h-28 bg-gradient-to-br from-emerald-800 to-emerald-950 flex flex-col items-center justify-center text-white relative">
                         <i class="fa-solid fa-compass text-3xl text-amber-300 mb-1"></i>
-                        <span class="text-[10px] font-bold opacity-80 uppercase tracking-widest">{{ $panduan->jenis_praktik }}</span>
                     </div>
                 @endif
 
                 <div class="p-4 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="bg-rose-50 text-rose-800 text-[9px] font-bold px-2 py-0.5 rounded border border-rose-100 uppercase tracking-wider inline-block">
-                            {{ $panduan->jenis_praktik }}
+                        <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-100 uppercase tracking-wider inline-block">
+                            {{ $panduan->jenis_praktik_label }}
                         </span>
                         
-                        <span class="text-[8px] bg-gray-50 border border-gray-250 px-2 py-0.5 rounded text-gray-500 font-bold">
+                        <span class="text-[10px] bg-gray-50 border border-gray-200 px-2 py-0.5 rounded text-gray-500 font-bold">
                             {{ $panduan->langkahs->count() }} Langkah
                         </span>
                     </div>
