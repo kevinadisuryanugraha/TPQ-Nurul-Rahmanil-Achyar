@@ -3,137 +3,180 @@
 @section('title', 'Dashboard Pengurus')
 @section('page_title', 'Ringkasan Aktivitas Hari Ini')
 
+@php
+    $pctPresent = $totalSantri > 0 ? (int) round($presentToday / $totalSantri * 100) : 0;
+    $maxLevel = $levels->max('users_count') ?? 0;
+@endphp
+
 @section('content')
 <div class="space-y-6">
-    <!-- Grid Utama Atas (Hari Ini Widget) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Present Today Card -->
-        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition">
-            <div class="space-y-2">
-                <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 uppercase tracking-wider">Hadir Hari Ini</span>
-                <span class="text-3xl font-extrabold text-gray-800 block">{{ $presentToday }} <span class="text-sm font-medium text-gray-400">/ {{ $totalSantri }} santri</span></span>
-                <a href="{{ route('admin.absensi.index') }}" class="text-xs text-emerald-600 hover:text-emerald-700 font-semibold block hover:underline">Lihat absensi &rarr;</a>
+
+    <!-- ===== Stat Cards (metric + delta + aksi) ===== -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Hadir Hari Ini -->
+        <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05),0_8px_24px_-12px_rgba(2,44,34,0.12)] p-5 hover:shadow-[0_2px_6px_rgba(2,44,34,0.08),0_12px_28px_-12px_rgba(2,44,34,0.18)] hover:-translate-y-0.5 transition-all duration-300">
+            <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-1 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-clipboard-user text-[9px]" aria-hidden="true"></i> Hadir Hari Ini
+                </span>
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-base" aria-hidden="true">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                </span>
             </div>
-            <div class="w-12 h-12 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center text-xl">
-                <i class="fa-solid fa-clipboard-user"></i>
+            <div class="mt-3 flex items-end gap-2">
+                <span class="font-display text-4xl font-extrabold text-emerald-950 tracking-tight leading-none">{{ $presentToday }}</span>
+                <span class="text-sm font-semibold text-emerald-900/50 pb-0.5">/ {{ $totalSantri }} santri</span>
             </div>
+            <div class="mt-3 flex items-center gap-2">
+                <div class="flex-1 h-1.5 rounded-full bg-emerald-950/8 overflow-hidden" role="img" aria-label="Persentase kehadiran {{ $pctPresent }} persen">
+                    <div class="h-full rounded-full bg-emerald-600" style="width: {{ min($pctPresent, 100) }}%"></div>
+                </div>
+                <span class="text-xs font-bold text-emerald-700">{{ $pctPresent }}%</span>
+            </div>
+            <a href="{{ route('admin.absensi.index') }}" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:gap-2.5 transition-all">
+                Lihat absensi <i class="fa-solid fa-arrow-right text-[9px]" aria-hidden="true"></i>
+            </a>
         </div>
 
-        <!-- Missing Attendance Card -->
-        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition">
-            <div class="space-y-2">
-                <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 uppercase tracking-wider">Belum Diabsen</span>
-                <span class="text-3xl font-extrabold text-gray-800 block">{{ $absentNotInputToday }} <span class="text-sm font-medium text-gray-400">santri</span></span>
-                <a href="{{ route('admin.absensi.create') }}" class="text-xs text-amber-600 hover:text-amber-700 font-semibold block hover:underline">Input absensi sesi ini &rarr;</a>
+        <!-- Belum Diabsen -->
+        <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05),0_8px_24px_-12px_rgba(2,44,34,0.12)] p-5 hover:shadow-[0_2px_6px_rgba(2,44,34,0.08),0_12px_28px_-12px_rgba(2,44,34,0.18)] hover:-translate-y-0.5 transition-all duration-300">
+            <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-user-slash text-[9px]" aria-hidden="true"></i> Belum Diabsen
+                </span>
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base" aria-hidden="true">
+                    <i class="fa-solid fa-user-slash"></i>
+                </span>
             </div>
-            <div class="w-12 h-12 bg-amber-50 text-amber-800 rounded-xl flex items-center justify-center text-xl">
-                <i class="fa-solid fa-user-slash"></i>
+            <div class="mt-3 flex items-end gap-2">
+                <span class="font-display text-4xl font-extrabold {{ $absentNotInputToday > 0 ? 'text-amber-700' : 'text-emerald-950' }} tracking-tight leading-none">{{ $absentNotInputToday }}</span>
+                <span class="text-sm font-semibold text-emerald-900/50 pb-0.5">santri</span>
             </div>
+            <div class="mt-3 text-xs font-medium {{ $absentNotInputToday > 0 ? 'text-amber-700' : 'text-emerald-700' }}">
+                @if($absentNotInputToday > 0)
+                    <i class="fa-solid fa-triangle-exclamation text-[10px] mr-1" aria-hidden="true"></i> Perlu input absensi sesi ini
+                @else
+                    <i class="fa-solid fa-circle-check text-[10px] mr-1" aria-hidden="true"></i> Absensi lengkap hari ini
+                @endif
+            </div>
+            <a href="{{ route('admin.absensi.create') }}" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 hover:gap-2.5 transition-all">
+                Input absensi <i class="fa-solid fa-arrow-right text-[9px]" aria-hidden="true"></i>
+            </a>
         </div>
 
-        <!-- Total Santri Card -->
-        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition">
-            <div class="space-y-2">
-                <span class="text-xs font-bold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-wider">Total Santri Aktif</span>
-                <span class="text-3xl font-extrabold text-gray-800 block">{{ $totalSantri }} <span class="text-sm font-medium text-gray-400">santri</span></span>
-                <a href="{{ route('admin.murid.index') }}" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold block hover:underline">Kelola santri &rarr;</a>
+        <!-- Total Santri -->
+        <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05),0_8px_24px_-12px_rgba(2,44,34,0.12)] p-5 hover:shadow-[0_2px_6px_rgba(2,44,34,0.08),0_12px_28px_-12px_rgba(2,44,34,0.18)] hover:-translate-y-0.5 transition-all duration-300">
+            <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-900 bg-[#f8faf9] px-2 py-1 rounded-full uppercase tracking-wider ring-1 ring-emerald-950/10">
+                    <i class="fa-solid fa-graduation-cap text-[9px]" aria-hidden="true"></i> Total Santri Aktif
+                </span>
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-[#f8faf9] ring-1 ring-emerald-950/10 text-emerald-900 flex items-center justify-center text-base" aria-hidden="true">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </span>
             </div>
-            <div class="w-12 h-12 bg-indigo-50 text-indigo-800 rounded-xl flex items-center justify-center text-xl">
-                <i class="fa-solid fa-graduation-cap"></i>
+            <div class="mt-3 flex items-end gap-2">
+                <span class="font-display text-4xl font-extrabold text-emerald-950 tracking-tight leading-none">{{ $totalSantri }}</span>
+                <span class="text-sm font-semibold text-emerald-900/50 pb-0.5">santri</span>
             </div>
+            <div class="mt-3 text-xs font-medium text-emerald-900/60">
+                <i class="fa-solid fa-layer-group text-[10px] mr-1" aria-hidden="true"></i> Tersebar di {{ $levels->count() }} jenjang level
+            </div>
+            <a href="{{ route('admin.murid.index') }}" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:gap-2.5 transition-all">
+                Kelola santri <i class="fa-solid fa-arrow-right text-[9px]" aria-hidden="true"></i>
+            </a>
         </div>
     </div>
 
-    <!-- Grid Tengah (Reminder vs Pengumuman) -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Reminder Penilaian (2/3 width) -->
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden lg:col-span-2">
-            <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-white">
-                <div>
-                    <h3 class="text-lg font-bold text-gray-800">Reminder Penilaian</h3>
-                    <p class="text-xs text-gray-400 mt-1">Daftar santri yang belum menerima penilaian dalam 7 hari terakhir.</p>
+    <!-- ===== Reminder + Pengumuman ===== -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Reminder Penilaian (2/3) -->
+        <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05)] overflow-hidden lg:col-span-2">
+            <div class="px-5 py-4 border-b border-emerald-950/8 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 class="font-display text-base font-bold text-emerald-950 tracking-tight">Reminder Penilaian</h3>
+                    <p class="text-xs text-emerald-900/50 mt-0.5">Santri yang belum menerima penilaian dalam 7 hari terakhir.</p>
                 </div>
-                <a href="{{ route('admin.penilaian.index') }}" class="text-xs font-semibold text-emerald-800 hover:underline">
+                <a href="{{ route('admin.penilaian.index') }}" class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-full transition min-h-9 items-center">
                     Buka Penilaian
                 </a>
             </div>
-            
-            <div class="divide-y divide-gray-100">
+
+            <div class="divide-y divide-emerald-950/6">
                 @if($reminderSantri->isEmpty())
-                    <div class="p-12 text-center text-gray-400">
-                        <i class="fa-solid fa-circle-check text-emerald-500 text-4xl mb-3 block"></i>
-                        <p class="text-sm">Hebat! Semua santri sudah dinilai dalam 7 hari terakhir.</p>
+                    <div class="p-10 text-center">
+                        <span class="w-12 h-12 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                        <p class="text-sm font-semibold text-emerald-900/60">Hebat! Semua santri sudah dinilai dalam 7 hari terakhir.</p>
                     </div>
                 @else
                     @foreach($reminderSantri as $santri)
-                        <div class="p-4 flex items-center justify-between hover:bg-gray-50 transition">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
+                        <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#f8faf9] transition">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 shrink-0 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold text-xs ring-1 ring-emerald-950/8">
                                     {{ strtoupper(substr($santri->nama_panggilan, 0, 2)) }}
                                 </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-gray-800 leading-none mb-1">{{ $santri->nama_lengkap }}</h4>
-                                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Level: {{ $santri->currentLevel->nama }}</span>
+                                <div class="min-w-0">
+                                    <h4 class="text-sm font-bold text-emerald-950 leading-none truncate">{{ $santri->nama_lengkap }}</h4>
+                                    <span class="inline-block mt-1 text-[10px] font-semibold text-emerald-900/60 bg-[#f8faf9] ring-1 ring-emerald-950/8 px-2 py-0.5 rounded-full">Level: {{ $santri->currentLevel->nama }}</span>
                                 </div>
                             </div>
-                            <div class="flex items-center space-x-2">
-                                <a href="{{ route('admin.penilaian.baca', ['user_id' => $santri->id]) }}" class="px-2.5 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition">
-                                    <i class="fa-solid fa-plus mr-1"></i> Nilai
-                                </a>
-                            </div>
+                            <a href="{{ route('admin.penilaian.baca', ['user_id' => $santri->id]) }}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#d97706] hover:bg-[#b45309] text-white rounded-full text-xs font-bold shadow-sm transition min-h-9">
+                                <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i> Nilai
+                            </a>
                         </div>
                     @endforeach
                 @endif
             </div>
         </div>
 
-        <!-- Latest Announcement (1/3 width) -->
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col justify-between">
-            <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-gray-800">Pengumuman Terkini</h3>
-                    <i class="fa-solid fa-bullhorn text-emerald-700"></i>
-                </div>
-
-                @if(!$latestAnnouncement)
-                    <div class="p-8 text-center text-gray-400 border border-dashed border-gray-200 rounded-xl bg-gray-50/50">
-                        <p class="text-xs">Tidak ada pengumuman aktif hari ini.</p>
-                    </div>
-                @else
-                    <div class="space-y-2">
-                        <h4 class="text-sm font-bold text-gray-800 leading-snug">{{ $latestAnnouncement->judul }}</h4>
-                        <span class="text-[10px] text-gray-400 block"><i class="fa-regular fa-calendar mr-1"></i> Mulai: {{ $latestAnnouncement->tanggal_mulai->format('d M Y') }}</span>
-                        <p class="text-xs text-gray-600 line-clamp-4 leading-relaxed mt-2">{{ $latestAnnouncement->isi }}</p>
-                    </div>
-                @endif
+        <!-- Pengumuman Terkini (1/3) -->
+        <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05)] p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-base font-bold text-emerald-950 tracking-tight">Pengumuman Terkini</h3>
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
             </div>
 
-            <div class="pt-6 border-t border-gray-100 mt-6">
-                <a href="{{ route('admin.pengumuman.create') }}" class="w-full py-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 hover:border-gray-300 transition text-emerald-800 font-bold rounded-xl text-xs text-center block shadow-sm">
-                    Buat Pengumuman Baru
+            @if(!$latestAnnouncement)
+                <div class="flex-1 flex items-center justify-center p-6 text-center border border-dashed border-emerald-950/15 rounded-2xl bg-[#f8faf9]">
+                    <p class="text-xs font-medium text-emerald-900/50">Tidak ada pengumuman aktif hari ini.</p>
+                </div>
+            @else
+                <div class="flex-1 space-y-2">
+                    <h4 class="text-sm font-bold text-emerald-950 leading-snug">{{ $latestAnnouncement->judul }}</h4>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-900/50">
+                        <i class="fa-regular fa-calendar text-[10px]" aria-hidden="true"></i> Mulai: {{ $latestAnnouncement->tanggal_mulai->format('d M Y') }}
+                    </span>
+                    <p class="text-xs text-emerald-900/70 line-clamp-4 leading-relaxed mt-1">{{ $latestAnnouncement->isi }}</p>
+                </div>
+            @endif
+
+            <div class="pt-4 mt-4 border-t border-emerald-950/8">
+                <a href="{{ route('admin.pengumuman.create') }}" class="w-full min-h-10 py-2.5 bg-[#f8faf9] hover:bg-emerald-50 ring-1 ring-emerald-950/10 hover:ring-emerald-200 transition text-emerald-900 font-bold rounded-xl text-xs text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i> Buat Pengumuman Baru
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- Grid Bawah (Santri per Level Breakdown) -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        <div class="p-6 border-b border-gray-100 bg-white">
-            <h3 class="text-lg font-bold text-gray-800">Distribusi Santri Per Jenjang Level</h3>
-            <p class="text-xs text-gray-400 mt-1">Jumlah santri aktif di setiap tingkat kelas pembelajaran.</p>
+    <!-- ===== Distribusi Level (bar CSS murni) ===== -->
+    <div class="bg-white rounded-2xl ring-1 ring-emerald-950/8 shadow-[0_1px_3px_rgba(2,44,34,0.05)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-emerald-950/8">
+            <h3 class="font-display text-base font-bold text-emerald-950 tracking-tight">Distribusi Santri Per Jenjang Level</h3>
+            <p class="text-xs text-emerald-900/50 mt-0.5">Jumlah santri aktif di setiap tingkat kelas pembelajaran.</p>
         </div>
 
-        <div class="p-6">
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-                @foreach($levels as $level)
-                    <div class="p-4 rounded-xl border border-gray-100 text-center space-y-2 bg-gray-50/30 hover:border-emerald-200 transition">
-                        <span class="text-xs font-bold text-gray-400 block tracking-wide uppercase">Lvl {{ $level->urutan }}</span>
-                        <h4 class="text-sm font-bold text-emerald-800 truncate" title="{{ $level->nama }}">{{ $level->nama }}</h4>
-                        <span class="text-2xl font-extrabold text-gray-800 block">{{ $level->users_count }}</span>
-                        <span class="text-[10px] text-gray-400 block">santri</span>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3">
+            @foreach($levels as $level)
+                @php
+                    $w = $maxLevel > 0 ? (int) round($level->users_count / $maxLevel * 100) : 0;
+                @endphp
+                <div class="flex items-center gap-3">
+                    <span class="w-24 shrink-0 text-xs font-bold text-emerald-900/70 truncate" title="{{ $level->nama }}">{{ $level->nama }}</span>
+                    <div class="flex-1 h-2.5 rounded-full bg-emerald-950/6 overflow-hidden" role="img" aria-label="{{ $level->nama }}: {{ $level->users_count }} santri">
+                        <div class="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 transition-all duration-500" style="width: {{ max($w, 2) }}%"></div>
                     </div>
-                @endforeach
-            </div>
+                    <span class="w-8 shrink-0 text-right font-display text-sm font-extrabold text-emerald-950">{{ $level->users_count }}</span>
+                </div>
+            @endforeach
         </div>
     </div>
 </div>
