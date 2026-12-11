@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Admin;
+use App\Models\LandingSetting;
 use App\Models\Level;
 use App\Models\Pendaftar;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\RateLimiter;
 use Tests\TestCase;
 
 class PSBFlowTest extends TestCase
@@ -298,5 +301,143 @@ class PSBFlowTest extends TestCase
         $this->get('/admin/landing/pendaftaran')->assertRedirect('/login');
         $this->get('/admin/landing/pendaftaran/1')->assertRedirect('/login');
         $this->patch('/admin/landing/pendaftaran/1/status')->assertRedirect('/login');
+    }
+
+    public function test_thankyou_page_includes_parent_name_in_whatsapp_link(): void
+    {
+        $response = $this->followingRedirects()->post('/daftar', [
+            'nama_lengkap' => 'Ahmad Rijal',
+            'tanggal_lahir' => '2016-06-15',
+            'jenis_kelamin' => 'L',
+            'nama_orang_tua' => 'Ibu Siti Fatimah',
+            'no_wa' => '08123456789',
+            'alamat' => 'Jl. Merdeka No. 1',
+            'pernah_mengaji' => 'tidak',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertSee('Ahmad Rijal')
+            ->assertSee('Ibu+Siti+Fatimah', false);
+    }
+
+    public function test_validation_rejects_future_birth_date_and_invalid_whatsapp(): void
+    {
+        $response = $this->post('/daftar', [
+            'nama_lengkap' => 'Calon Santri',
+            'tanggal_lahir' => now()->addDay()->format('Y-m-d'),
+            'jenis_kelamin' => 'L',
+            'nama_orang_tua' => 'Wali Santri',
+            'no_wa' => 'bukan-nomor-hp',
+            'alamat' => 'Jl. Melati No. 2',
+            'pernah_mengaji' => 'tidak',
+        ]);
+
+        $response->assertSessionHasErrors(['tanggal_lahir', 'no_wa']);
+    }
+
+    public function test_rate_limiter_enforces_limit_after_successful_submissions(): void
+    {
+        RateLimiter::clear('psb-submit:127.0.0.1');
+
+        for ($i = 1; $i <= 5; $i++) {
+            $this->post('/daftar', [
+                'nama_lengkap' => "Santri {$i}",
+                'tanggal_lahir' => '2016-01-01',
+                'jenis_kelamin' => 'L',
+                'nama_orang_tua' => "Wali {$i}",
+                'no_wa' => "0812345678{$i}",
+                'alamat' => 'Jl. Kebangsaan No. 1',
+                'pernah_mengaji' => 'tidak',
+            ])->assertRedirect(route('daftar.thankyou'));
+        }
+
+        $this->post('/daftar', [
+            'nama_lengkap' => 'Santri 6',
+            'tanggal_lahir' => '2016-01-01',
+            'jenis_kelamin' => 'L',
+            'nama_orang_tua' => 'Wali 6',
+            'no_wa' => '08123456786',
+            'alamat' => 'Jl. Kebangsaan No. 1',
+            'pernah_mengaji' => 'tidak',
+        ])->assertSessionHas('error');
+    }
+
+    public function test_recaptcha_reads_from_config_and_blocks_low_score(): void
+    {
+        config([
+            'services.recaptcha.site_key' => 'test-site-key',
+            'services.recaptcha.secret_key' => 'test-secret-key',
+        ]);
+
+        Http::fake([
+            'https://www.google.com/recaptcha/api/siteverify' => Http::response([
+                'success' => true,
+                'score' => 0.1,
+            ], 200),
+        ]);
+
+        $this->post('/daftar', [
+            'nama_lengkap' => 'Bot Test',
+            'tanggal_lahir' => '2016-01-01',
+            'jenis_kelamin' => 'L',
+            'nama_orang_tua' => 'Wali Bot',
+            'no_wa' => '08123456789',
+            'alamat' => 'Jl. Tes No. 1',
+            'pernah_mengaji' => 'tidak',
+            'g-recaptcha-response' => 'fake-token',
+        ])->assertSessionHas('error');
+
+        $this->assertDatabaseMissing('pendaftars', ['nama_lengkap' => 'Bot Test']);
+    }
+
+    public function test_admin_landing_settings_validates_urls_and_invalidates_cache(): void
+    {
+        $this->actingAs($this->admin, 'admin')
+            ->put(route('admin.landing.pengaturan.update'), [
+                'hero_headline' => 'Headline Baru',
+                'hero_subheadline' => 'Subheadline Baru',
+                'tentang_kami' => 'Tentang kami baru',
+                'visi' => 'Visi baru',
+                'misi' => "Misi 1\nMisi 2",
+                'alamat' => 'Jl. Masjid No. 1',
+                'maps_embed_url' => 'javascript:alert(1)',
+                'jam_operasional' => 'Senin-Jumat',
+                'no_wa' => '628123456789',
+                'no_telpon' => '0217201234',
+                'instagram_url' => 'javascript:alert(1)',
+                'keunggulan_title_1' => 'Keunggulan 1',
+                'keunggulan_desc_1' => 'Deskripsi 1',
+            ])
+            ->assertSessionHasErrors(['maps_embed_url', 'instagram_url']);
+
+        // Prime cache then update validly
+        LandingSetting::getAllCached();
+
+        $this->actingAs($this->admin, 'admin')
+            ->put(route('admin.landing.pengaturan.update'), [
+                'hero_headline' => 'Headline Terupdate',
+                'hero_subheadline' => 'Subheadline Terupdate',
+                'tentang_kami' => 'Tentang kami update',
+                'visi' => 'Visi update',
+                'misi' => "Misi A\nMisi B",
+                'alamat' => 'Jl. Masjid No. 99',
+                'maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18',
+                'jam_operasional' => 'Senin-Jumat 16.00',
+                'jadwal_kbm' => 'Sore 16.00 - 17.30 WIB',
+                'rentang_usia' => '5 - 12 Tahun',
+                'info_infaq' => 'Infaq sukarela',
+                'no_wa' => '628123456789',
+                'no_telpon' => '0217201234',
+                'instagram_url' => 'https://instagram.com/tpqbaru',
+                'keunggulan_title_1' => 'Keunggulan 1',
+                'keunggulan_desc_1' => 'Deskripsi 1',
+            ])
+            ->assertRedirect(route('admin.landing.pengaturan.edit'));
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('Headline Terupdate')
+            ->assertSee('Sore 16.00 - 17.30 WIB')
+            ->assertSee('https://instagram.com/tpqbaru');
     }
 }

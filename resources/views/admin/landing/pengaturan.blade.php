@@ -151,6 +151,38 @@
                         @enderror
                     </div>
                 </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="jadwal_kbm" class="block text-xs font-semibold text-gray-700 mb-2">Jadwal Belajar Santri (KBM)</label>
+                        <input type="text" name="jadwal_kbm" id="jadwal_kbm" value="{{ old('jadwal_kbm', $settings['jadwal_kbm'] ?? '') }}"
+                               placeholder="Contoh: Senin - Jumat · Sesi Pagi (08.00) & Sore (16.00)"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+                        @error('jadwal_kbm')
+                            <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="rentang_usia" class="block text-xs font-semibold text-gray-700 mb-2">Rentang Usia Santri</label>
+                        <input type="text" name="rentang_usia" id="rentang_usia" value="{{ old('rentang_usia', $settings['rentang_usia'] ?? '') }}"
+                               placeholder="Contoh: Usia 5 - 12 tahun (Pra-Iqra hingga Al-Qur'an)"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+                        @error('rentang_usia')
+                            <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <div>
+                    <label for="info_infaq" class="block text-xs font-semibold text-gray-700 mb-2">Informasi Biaya / Infaq Bulanan</label>
+                    <input type="text" name="info_infaq" id="info_infaq" value="{{ old('info_infaq', $settings['info_infaq'] ?? '') }}"
+                           placeholder="Contoh: Infaq bulanan terjangkau & subsidi silang bagi yatim/dhuafa"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+                    @error('info_infaq')
+                        <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
         </div>
 
@@ -210,16 +242,16 @@
                 <div>
                     <label for="psb_badge" class="block text-xs font-semibold text-gray-700 mb-2">Judul Info Pendaftaran</label>
                     <input type="text" name="psb_badge" id="psb_badge" value="{{ old('psb_badge', $settings['psb_badge'] ?? '') }}"
-                           placeholder="Contoh: PSB Gelombang I Tahun Ajaran 2026/2027 Telah Dibuka"
+                           placeholder="Contoh: Penerimaan Santri Baru (PSB) Telah Dibuka"
                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
                     @error('psb_badge')
                         <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
                 <div>
-                    <label for="psb_info" class="block text-xs font-semibold text-gray-700 mb-2">Detail Jadwal / Kuota</label>
+                    <label for="psb_info" class="block text-xs font-semibold text-gray-700 mb-2">Detail Jadwal / Poin PSB</label>
                     <textarea name="psb_info" id="psb_info" rows="2"
-                              placeholder="Contoh: Senin-Sabtu, 08.00-15.00 WIB - Tes penempatan & wawancara wali - Kuota terbatas per kelas"
+                              placeholder="Contoh: Daftar online dalam 2 menit · Observasi ringan penempatan level · Kelompok belajar kondusif"
                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">{{ old('psb_info', $settings['psb_info'] ?? '') }}</textarea>
                     @error('psb_info')
                         <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>

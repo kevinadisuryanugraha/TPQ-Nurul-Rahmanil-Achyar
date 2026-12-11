@@ -1,4 +1,10 @@
-pts = [(-0.5,-0.5),(0.5,-0.5),(0.5,0.5),(-0.5,0.5)]
-_s1 = extrude2d(pts,0,0.09)
-_s2 = extrude2d(pts,0,0.09) | rot(0,0,45)
-bintang = _s1 | add(_s2) | bevel(outer_rim,0.012,segs=2) | mat("bintang",color=(0.96,0.62,0.04),metallic=0.35,roughness=0.35)
+pts = [(-0.48,-0.48),(0.48,-0.48),(0.48,0.48),(-0.48,0.48)]
+_s1 = extrude2d(pts,0,0.075)
+_s2 = extrude2d(pts,0,0.075) | rot(0,0,45)
+_outer = _s1 | add(_s2) | bevel(outer_rim,0.012,segs=2) | mat("emerald_base",color=(0.03,0.29,0.22),roughness=0.45)
+pts_in = [(-0.34,-0.34),(0.34,-0.34),(0.34,0.34),(-0.34,0.34)]
+_i1 = extrude2d(pts_in,0.065,0.115)
+_i2 = extrude2d(pts_in,0.065,0.115) | rot(0,0,45)
+_inner = _i1 | add(_i2) | bevel(outer_rim,0.010,segs=2) | mat("gold_star",color=(0.96,0.62,0.04),metallic=0.45,roughness=0.30)
+_center = cyl(0.14,0.03,segs=8) | move(0,0,0.125) | bevel(top_rim,0.008,segs=1) | mat("center_gem",color=(0.05,0.48,0.36),roughness=0.35)
+bintang = _outer | add(_inner) | add(_center)

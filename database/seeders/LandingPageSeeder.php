@@ -48,11 +48,16 @@ class LandingPageSeeder extends Seeder
             'alamat' => 'Jl. Masjid Al-Istiqomah No. 45, Kebayoran Baru, Jakarta Selatan',
             'maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273187123908!2d106.8005312!3d-6.2276709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14fb36f1c37%3A0x6b9d62d08a0d49b4!2sMasjid%20Al-Istiqomah!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid',
             'jam_operasional' => 'Senin - Jumat: 16.00 - 17.30 WIB',
+            'jadwal_kbm' => 'Senin - Jumat · Pilihan Sesi Pagi (08.00), Sore (16.00), & Ba\'da Maghrib',
+            'rentang_usia' => 'Usia 5 - 12 tahun (Pra-Iqra, Iqra 1-6, hingga Al-Qur\'an)',
+            'info_infaq' => 'Infaq bulanan terjangkau & subsidi silang bagi yatim/dhuafa (konsultasi via pengurus)',
             'no_wa' => '6281234567890',
             'no_telpon' => '0217201234',
             'email' => 'info@tpqalistiqomah.sch.id',
             'instagram_url' => 'https://instagram.com/tpqalistiqomah',
-            'facebook_url' => 'https://facebook.com/tpqalistiqomah'
+            'facebook_url' => 'https://facebook.com/tpqalistiqomah',
+            'psb_badge' => 'Penerimaan Santri Baru (PSB) Telah Dibuka',
+            'psb_info' => 'Daftar online dalam 2 menit · Observasi ringan penempatan level · Kelompok belajar kondusif'
         ];
 
         foreach ($settings as $key => $value) {

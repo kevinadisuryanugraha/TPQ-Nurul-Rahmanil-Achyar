@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Superadmin;
 
 use App\Http\Controllers\Controller;
+use App\Providers\AppServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Laravel\Facades\Image;
 
@@ -64,6 +66,7 @@ class SettingController extends Controller
         }
 
         Storage::put($this->settingsFile, json_encode($settings, JSON_PRETTY_PRINT));
+        Cache::forget(AppServiceProvider::SETTINGS_CACHE_KEY);
 
         return redirect()->route('superadmin.settings')->with('success', 'Pengaturan sistem berhasil diperbarui.');
     }

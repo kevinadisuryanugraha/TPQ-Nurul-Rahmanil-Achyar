@@ -16,10 +16,10 @@ class PendaftaranController extends Controller
      */
     public function create()
     {
-        $recaptchaSiteKey = env('RECAPTCHA_SITE_KEY');
-        $noWa = LandingSetting::getValue('no_wa', '6281234567890');
+        $recaptchaSiteKey = config('services.recaptcha.site_key');
+        $rentangUsia = LandingSetting::getValue('rentang_usia', '5 – 12 tahun (Pra-Iqra hingga Al-Qur\'an)');
 
-        return view('public.daftar', compact('recaptchaSiteKey', 'noWa'));
+        return view('public.daftar', compact('recaptchaSiteKey', 'rentangUsia'));
     }
 
     /**
@@ -32,7 +32,7 @@ class PendaftaranController extends Controller
             // Silently discard or redirect to thank you page to trick the bot
             return redirect()->route('daftar.thankyou')->with([
                 'nama' => $request->nama_lengkap,
-                'is_spam' => true
+                'is_spam' => true,
             ]);
         }
 
@@ -46,11 +46,11 @@ class PendaftaranController extends Controller
                 ->with('error', "Terlalu banyak percobaan pendaftaran dari IP Anda. Silakan coba lagi dalam {$minutes} menit.");
         }
 
-        // Increment rate limit attempts
-        RateLimiter::hit($rateKey, 3600); // 1 hour decay
+        // Increment rate limit attempts (1 hour decay)
+        RateLimiter::hit($rateKey, 3600);
 
         // 3. reCAPTCHA v3 verification (only if keys are configured)
-        $recaptchaSecret = env('RECAPTCHA_SECRET_KEY');
+        $recaptchaSecret = config('services.recaptcha.secret_key');
         if ($recaptchaSecret) {
             $token = $request->input('g-recaptcha-response');
             if (!$token) {
@@ -60,11 +60,14 @@ class PendaftaranController extends Controller
             }
 
             try {
-                $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                    'secret' => $recaptchaSecret,
-                    'response' => $token,
-                    'remoteip' => $request->ip(),
-                ]);
+                $response = Http::timeout(3)
+                    ->connectTimeout(2)
+                    ->asForm()
+                    ->post('https://www.google.com/recaptcha/api/siteverify', [
+                        'secret' => $recaptchaSecret,
+                        'response' => $token,
+                        'remoteip' => $request->ip(),
+                    ]);
 
                 $resData = $response->json();
                 if (!($resData['success'] ?? false) || ($resData['score'] ?? 1.0) < 0.5) {
@@ -73,7 +76,7 @@ class PendaftaranController extends Controller
                         ->with('error', 'Verifikasi keamanan mendeteksi aktivitas mencurigakan. Silakan coba lagi.');
                 }
             } catch (\Exception $e) {
-                // If Google API is down, log error and allow in local/fallback
+                // If Google API is down/timeout, log error and allow fallback
                 logger()->error('reCAPTCHA verification failed: ' . $e->getMessage());
             }
         }
@@ -82,21 +85,31 @@ class PendaftaranController extends Controller
         $request->validate([
             'nama_lengkap' => 'required|string|max:100',
             'tempat_lahir' => 'nullable|string|max:100',
-            'tanggal_lahir' => 'required|date',
+            'tanggal_lahir' => 'required|date|before_or_equal:today',
             'jenis_kelamin' => 'required|in:L,P',
             'nama_orang_tua' => 'required|string|max:100',
-            'no_wa' => 'required|string|max:20',
-            'alamat' => 'required|string',
+            'no_wa' => ['required', 'string', 'max:20', 'regex:/^(\+?62|0)[0-9\s\-]{8,16}$/'],
+            'alamat' => 'required|string|max:1000',
             'pernah_mengaji' => 'required|in:ya,tidak',
             'level_mengaji_sebelumnya' => 'nullable|required_if:pernah_mengaji,ya|string|max:100',
             'catatan_tambahan' => 'nullable|string|max:1000',
         ], [
+            'tanggal_lahir.before_or_equal' => 'Tanggal lahir tidak boleh di masa depan.',
+            'no_wa.regex' => 'Format nomor WhatsApp tidak valid (gunakan awalan 08 atau 628).',
             'level_mengaji_sebelumnya.required_if' => 'Mohon isi level mengaji terakhir jika pernah belajar mengaji.',
         ]);
 
-        // 5. Soft Duplicate Check (name + no_wa in last 24 hours)
+        // 5. Soft Duplicate Check (name + normalized phone variants in last 24 hours)
+        $digits = preg_replace('/[^0-9]/', '', $request->no_wa);
+        $waVariants = array_unique(array_filter([
+            $request->no_wa,
+            $digits,
+            str_starts_with($digits, '0') ? '62' . substr($digits, 1) : null,
+            str_starts_with($digits, '62') ? '0' . substr($digits, 2) : null,
+        ]));
+
         $isDuplicate = Pendaftar::where('nama_lengkap', $request->nama_lengkap)
-            ->where('no_wa', $request->no_wa)
+            ->whereIn('no_wa', $waVariants)
             ->where('created_at', '>=', now()->subHours(24))
             ->exists();
 
@@ -115,11 +128,9 @@ class PendaftaranController extends Controller
             'status' => 'baru',
         ]);
 
-        // Clear rate limiter upon successful submission
-        RateLimiter::clear($rateKey);
-
         return redirect()->route('daftar.thankyou')->with([
             'nama' => $pendaftar->nama_lengkap,
+            'nama_orang_tua' => $pendaftar->nama_orang_tua,
             'is_duplicate' => $isDuplicate,
         ]);
     }
@@ -135,10 +146,11 @@ class PendaftaranController extends Controller
         }
 
         $isDuplicate = session('is_duplicate', false);
-        $noWa = LandingSetting::getValue('no_wa', '6281234567890');
-        
+        $noWa = LandingController::normalizeWaNumber(LandingSetting::getValue('no_wa', '6281234567890'));
+        $namaOrangTua = session('nama_orang_tua', 'Orang Tua');
+
         // Prefilled message for manual follow up WhatsApp link
-        $waMessage = urlencode("Assalamu'alaikum, saya " . session('nama_orang_tua', 'Orang Tua') . " dari Calon Santri " . $nama . ". Saya baru saja melakukan pendaftaran online di TPQ dan ingin melakukan konfirmasi. Terima kasih.");
+        $waMessage = urlencode("Assalamu'alaikum, saya {$namaOrangTua} dari Calon Santri {$nama}. Saya baru saja melakukan pendaftaran online di TPQ dan ingin melakukan konfirmasi. Terima kasih.");
         $waLink = "https://wa.me/{$noWa}?text={$waMessage}";
 
         return view('public.terima-kasih', compact('nama', 'isDuplicate', 'waLink'));

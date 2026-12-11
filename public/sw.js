@@ -1,8 +1,9 @@
-const CACHE_NAME = 'lms-tpq-cache-v1';
+const CACHE_NAME = 'lms-tpq-cache-v2';
 const OFFLINE_URL = '/offline';
 
 // Assets to precache
 const PRECACHE_ASSETS = [
+  '/',
   OFFLINE_URL,
   '/manifest.webmanifest',
   '/images/icon-192.png',
@@ -50,7 +51,7 @@ self.addEventListener('fetch', (event) => {
 
   // 1. NAVIGATION REQUESTS (HTML page loads)
   if (event.request.mode === 'navigate') {
-    // Network-First for core dynamic screens
+    // Network-First for dynamic portals
     if (
       url.pathname.includes('/murid/dashboard') ||
       url.pathname.includes('/murid/nilai') ||
@@ -60,13 +61,13 @@ self.addEventListener('fetch', (event) => {
       event.respondWith(
         fetch(event.request)
           .then((response) => {
-            // Save copy to cache
-            let copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
             return response;
           })
           .catch(() => {
-            // Load from cache fallback if offline
             return caches.match(event.request).then((cachedResponse) => {
               return cachedResponse || caches.match(OFFLINE_URL);
             });
@@ -85,38 +86,46 @@ self.addEventListener('fetch', (event) => {
     ) {
       event.respondWith(
         caches.match(event.request).then((cachedResponse) => {
-          const fetchPromise = fetch(event.request).then((networkResponse) => {
-            if (networkResponse.status === 200) {
-              let copy = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-            }
-            return networkResponse;
-          }).catch(() => {
-            // Suppress network errors offline
-          });
+          const fetchPromise = fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.ok) {
+                const copy = networkResponse.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+              }
+              return networkResponse;
+            })
+            .catch(() => cachedResponse || caches.match(OFFLINE_URL));
 
-          return cachedResponse || fetchPromise || caches.match(OFFLINE_URL);
+          return cachedResponse || fetchPromise;
         })
       );
       return;
     }
 
-    // Default Fallback Strategy for any other page loads
+    // Default Network-First with cache + offline fallback
     event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          return cachedResponse || caches.match(OFFLINE_URL);
-        });
-      })
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.ok && (url.pathname === '/' || url.pathname === '/login')) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cachedResponse) => {
+            return cachedResponse || caches.match(OFFLINE_URL);
+          });
+        })
     );
     return;
   }
 
-  // 2. STATIC ASSETS (CSS, JS, Fonts, Images)
-  // Cache First strategy
+  // 2. STATIC ASSETS (Vite build, 3D models, images, fonts, styles, scripts)
   if (
-    url.pathname.includes('/build/assets/') || 
-    url.pathname.includes('/images/') || 
+    url.pathname.includes('/build/assets/') ||
+    url.pathname.includes('/models/') ||
+    url.pathname.includes('/images/') ||
     url.pathname.includes('/fonts/') ||
     event.request.destination === 'font' ||
     event.request.destination === 'image' ||
@@ -130,15 +139,15 @@ self.addEventListener('fetch', (event) => {
         }
 
         return fetch(event.request).then((networkResponse) => {
-          if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+          if (!networkResponse || !networkResponse.ok || networkResponse.type !== 'basic') {
             return networkResponse;
           }
 
-          let copy = networkResponse.clone();
+          const copy = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return networkResponse;
         }).catch(() => {
-          // Silent catch for images/assets offline
+          return new Response('', { status: 408, statusText: 'Offline' });
         });
       })
     );

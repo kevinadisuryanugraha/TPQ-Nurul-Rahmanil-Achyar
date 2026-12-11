@@ -43,17 +43,10 @@ Route::get('/daftar/terima-kasih', [PendaftaranController::class, 'thankyou'])->
 // Guest Auth Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'login']);
+    Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1');
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-Route::get('/logout', function () {
-    auth()->logout();
-    auth()->guard('admin')->logout();
-    session()->invalidate();
-    session()->regenerateToken();
-    return redirect()->route('login');
-});
 
 // Offline Fallback Route
 Route::view('/offline', 'offline')->name('offline');
