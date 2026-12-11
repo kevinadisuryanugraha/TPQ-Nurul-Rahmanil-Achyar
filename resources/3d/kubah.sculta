@@ -1,0 +1,5 @@
+_drum = cyl(0.42,0.18,segs=8) | align_z0(0) | mat("drum",color=(0.03,0.29,0.22),roughness=0.6)
+_dome = revolve([(0,0.16),(0.40,0.16),(0.36,0.30),(0.28,0.42),(0.16,0.52),(0.05,0.58),(0,0.59)],segs=8) | mat("dome",color=(0.96,0.62,0.04),metallic=0.25,roughness=0.35)
+_neck = cyl(0.03,0.08) | move(0,0,0.63) | mat("neck",color=(0.96,0.62,0.04),metallic=0.3,roughness=0.3)
+_tip = sphere(0.04) | move(0,0,0.70) | mat("tip",color=(0.96,0.62,0.04),metallic=0.4,roughness=0.25)
+kubah = _drum | add(_dome) | add(_neck) | add(_tip)

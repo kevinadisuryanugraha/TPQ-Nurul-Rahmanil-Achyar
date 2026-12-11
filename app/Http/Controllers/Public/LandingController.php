@@ -30,7 +30,9 @@ class LandingController extends Controller
             'no_telpon',
             'email',
             'instagram_url',
-            'facebook_url'
+            'facebook_url',
+            'psb_badge',
+            'psb_info'
         ];
 
         $landingSettings = [];

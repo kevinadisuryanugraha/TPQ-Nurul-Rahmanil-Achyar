@@ -1,0 +1,4 @@
+_sheet = box(0.5,0.6,0.02) | bevel(all,0.008,segs=1) | mat("sh",color=(0.95,0.93,0.86),roughness=0.85)
+_r1 = cyl(0.085,0.16,segs=16,axis=y) | move(0,0.34,0.085) | mat("r1",color=(0.55,0.36,0.20),roughness=0.65)
+_r2 = cyl(0.085,0.16,segs=16,axis=y) | move(0,-0.34,0.085) | mat("r2",color=(0.55,0.36,0.20),roughness=0.65)
+gulungan = _sheet | add(_r1) | add(_r2)

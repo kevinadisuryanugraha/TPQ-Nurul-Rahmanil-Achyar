@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Membentuk Generasi Qur\'ani Sejak Dini')
+@section('meta_description', 'TPQ Al-Istiqomah — lembaga pendidikan Al-Qur\'an dengan kelas kecil, pengajaran Iqra, Tahfidz & praktik ibadah bertahap. Pantau progress santri online. Pendaftaran santri baru dibuka: daftar online atau hubungi WhatsApp kami.')
 
 @section('content')
 <div x-data="galleryData">
@@ -45,7 +46,7 @@
                         {{ $landingSettings['hero_headline'] ?? 'Membentuk Generasi Qur\'ani Sejak Dini' }}
                     </h1>
 
-                    <p class="text-base sm:text-lg text-emerald-100/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    <p class="text-base sm:text-lg text-emerald-100/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                         {{ $landingSettings['hero_subheadline'] ?? 'Belajar membaca, menulis, dan menghafal Al-Qur\'an secara interaktif dan menyenangkan.' }}
                     </p>
 
@@ -53,15 +54,15 @@
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
                         <div class="stat-badge px-5 py-3.5 rounded-2xl bg-white/8 border border-white/12 text-center backdrop-blur-sm">
                             <span class="block text-2xl font-bold text-amber-400">4</span>
-                            <span class="text-[11px] text-emerald-200/60 uppercase font-semibold tracking-wider">Domain Belajar</span>
+                            <span class="text-[11px] text-emerald-200/80 uppercase font-semibold tracking-wider">Domain Belajar</span>
                         </div>
                         <div class="stat-badge px-5 py-3.5 rounded-2xl bg-white/8 border border-white/12 text-center backdrop-blur-sm">
-                            <span class="block text-2xl font-bold text-amber-400">20+</span>
-                            <span class="text-[11px] text-emerald-200/60 uppercase font-semibold tracking-wider">Santri Aktif</span>
+                            <span class="block text-2xl font-bold text-amber-400">Maks. 10</span>
+                            <span class="text-[11px] text-emerald-200/80 uppercase font-semibold tracking-wider">Santri per Kelas</span>
                         </div>
                         <div class="stat-badge px-5 py-3.5 rounded-2xl bg-white/8 border border-white/12 text-center backdrop-blur-sm">
                             <span class="block text-2xl font-bold text-amber-400">Online</span>
-                            <span class="text-[11px] text-emerald-200/60 uppercase font-semibold tracking-wider">Progress Hub</span>
+                            <span class="text-[11px] text-emerald-200/80 uppercase font-semibold tracking-wider">Progress Hub</span>
                         </div>
                     </div>
 
@@ -82,6 +83,22 @@
                             <i class="fa-brands fa-whatsapp text-lg mr-2 align-middle text-emerald-400"></i> Tanya via WhatsApp
                         </a>
                     </div>
+
+                    {{-- PSB Info Strip (CMS-driven, hidden bila kosong) --}}
+                    @if(!empty($landingSettings['psb_badge']))
+                        <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 px-5 py-3 rounded-2xl bg-amber-400/10 border border-amber-400/30 max-w-xl text-center lg:text-left">
+                            <span class="relative flex h-2.5 w-2.5 flex-shrink-0">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-60"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                            </span>
+                            <div>
+                                <span class="block text-sm font-bold text-amber-300">{{ $landingSettings['psb_badge'] }}</span>
+                                @if(!empty($landingSettings['psb_info']))
+                                    <span class="block text-xs text-emerald-100/85 mt-0.5">{{ $landingSettings['psb_info'] }}</span>
+                                @endif
+                            </div>
+                        </div>
+                    @endif
                 </div>
 
                 {{-- Hero Visual: Islamic Geometric Frame --}}
@@ -113,13 +130,13 @@
 
                             {{-- Content overlay --}}
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-10">
-                                <div class="w-20 h-20 rounded-full bg-amber-400/15 border border-amber-400/30 flex items-center justify-center mb-5">
-                                    <i class="fa-solid fa-book-open-reader text-4xl text-amber-400"></i>
+                                <div class="mv-slot w-28 h-28 rounded-full mb-4" data-mv="kubah" aria-hidden="true">
+                                    <i class="mv-fallback fa-solid fa-mosque text-5xl text-amber-400/80"></i>
                                 </div>
                                 <span class="arabic-text text-2xl text-amber-300 font-bold block mb-2">اِقْرَأْ</span>
-                                <span class="text-xs text-emerald-300/70 uppercase tracking-[0.18em] font-semibold">Iqra — Bacalah</span>
+                                <span class="text-xs text-emerald-300/80 uppercase tracking-[0.18em] font-semibold">Iqra — Bacalah</span>
                                 <div class="mt-4 h-px w-16 bg-amber-400/30"></div>
-                                <span class="text-[11px] text-emerald-100/50 mt-3 tracking-widest uppercase">{{ $appSettings['nama_tpq'] }}</span>
+                                <span class="text-[11px] text-emerald-100/75 mt-3 tracking-widest uppercase">{{ $appSettings['nama_tpq'] }}</span>
                             </div>
                         </div>
 
@@ -242,7 +259,7 @@
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
                     4 Pilar Domain Pembelajaran
                 </h2>
-                <p class="text-base text-emerald-200/60 leading-relaxed">
+                <p class="text-base text-emerald-200/80 leading-relaxed">
                     Metode belajar terintegrasi yang dirancang khusus untuk memandu tumbuh kembang spiritual anak.
                 </p>
             </div>
@@ -251,19 +268,19 @@
 
                 {{-- Card 1 — Gradient emerald --}}
                 <div class="reveal p-7 bg-gradient-to-br from-emerald-800 to-emerald-900 rounded-3xl border border-emerald-700/40 group hover:from-emerald-700 hover:to-emerald-800 transition-all duration-300 hover:-translate-y-1">
-                    <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white/10 text-emerald-200 flex items-center justify-center mb-6 text-xl group-hover:scale-105 transition-all">
-                        <i class="fa-solid fa-book-open"></i>
+                    <div class="mv-slot h-24 flex items-center justify-center mb-5" data-mv="buku" aria-hidden="true">
+                        <i class="mv-fallback fa-solid fa-book-open text-2xl text-emerald-200"></i>
                     </div>
                     <h3 class="text-base font-bold text-white mb-3">Baca &amp; Tulis</h3>
-                    <p class="text-sm text-emerald-200/70 leading-relaxed">
+                    <p class="text-sm text-emerald-200/85 leading-relaxed">
                         Pembelajaran bertahap metode Iqra hingga kelancaran membaca Al-Qur'an secara tartil dan kaidah penulisan huruf hijaiyah.
                     </p>
                 </div>
 
                 {{-- Card 2 — White surface --}}
                 <div class="reveal reveal-delay-1 p-7 bg-white rounded-3xl border border-gray-100 group hover:shadow-lg hover:border-amber-100 transition-all duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6 text-xl group-hover:scale-105 transition-all">
-                        <i class="fa-solid fa-brain"></i>
+                    <div class="mv-slot h-24 flex items-center justify-center mb-5" data-mv="quran_rehal" aria-hidden="true">
+                        <i class="mv-fallback fa-solid fa-brain text-2xl text-amber-600"></i>
                     </div>
                     <h3 class="text-base font-bold text-emerald-950 mb-3">Hafalan (Tahfidz)</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
@@ -273,8 +290,8 @@
 
                 {{-- Card 3 — White surface --}}
                 <div class="reveal reveal-delay-2 p-7 bg-white rounded-3xl border border-gray-100 group hover:shadow-lg hover:border-emerald-100 transition-all duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-6 text-xl group-hover:scale-105 transition-all">
-                        <i class="fa-solid fa-hands-praying"></i>
+                    <div class="mv-slot h-24 flex items-center justify-center mb-5" data-mv="sajadah" aria-hidden="true">
+                        <i class="mv-fallback fa-solid fa-hands-praying text-2xl text-emerald-700"></i>
                     </div>
                     <h3 class="text-base font-bold text-emerald-950 mb-3">Praktik Ibadah</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
@@ -284,11 +301,11 @@
 
                 {{-- Card 4 — Gradient amber --}}
                 <div class="reveal reveal-delay-3 p-7 bg-gradient-to-br from-amber-600 to-amber-700 rounded-3xl border border-amber-500/40 group hover:from-amber-500 hover:to-amber-600 transition-all duration-300 hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-white/15 text-amber-100 flex items-center justify-center mb-6 text-xl group-hover:scale-105 transition-all">
-                        <i class="fa-solid fa-scroll"></i>
+                    <div class="mv-slot h-24 flex items-center justify-center mb-5" data-mv="gulungan" aria-hidden="true">
+                        <i class="mv-fallback fa-solid fa-scroll text-2xl text-amber-100"></i>
                     </div>
                     <h3 class="text-base font-bold text-white mb-3">Halaqah &amp; Kisah</h3>
-                    <p class="text-sm text-amber-100/75 leading-relaxed">
+                    <p class="text-sm text-amber-100/90 leading-relaxed">
                         Kajian akhlak ringan, kisah Nabi, sahabat, dan cerita moral islami untuk mendidik mentalitas saleh santri.
                     </p>
                 </div>
@@ -366,6 +383,7 @@
          Layout: Masonry-like grid, hover overlay smooth
          (No eyebrow)
     ═══════════════════════════════════════════════════════════════ --}}
+    @if(!$galleries->isEmpty())
     <section id="galeri" class="py-20 md:py-28 bg-stone-50 pattern-islamic-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -376,14 +394,6 @@
                 <p class="text-base text-gray-500">Momen keceriaan, belajar, dan pencapaian rohani para santri kami.</p>
             </div>
 
-            @if($galleries->isEmpty())
-                <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm">
-                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-300 flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-regular fa-image"></i>
-                    </div>
-                    <p class="text-sm text-gray-400">Belum ada foto dokumentasi di galeri.</p>
-                </div>
-            @else
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach($galleries as $index => $gal)
                         <div class="reveal reveal-delay-{{ ($index % 4) + 1 }} relative rounded-2xl overflow-hidden aspect-[4/3] group shadow-sm border border-emerald-50/30 cursor-pointer"
@@ -397,9 +407,9 @@
                         </div>
                     @endforeach
                 </div>
-            @endif
         </div>
     </section>
+    @endif
 
 
     {{-- ═══════════════════════════════════════════════════════════
@@ -407,6 +417,7 @@
          Layout: 3-col grid, quote cards premium
          (No eyebrow — posisi halaman cukup jelas)
     ═══════════════════════════════════════════════════════════════ --}}
+    @if(!$testimonials->isEmpty())
     <section id="testimoni" class="py-20 md:py-28 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -417,11 +428,6 @@
                 <p class="text-base text-gray-500">Kata mereka yang telah mempercayakan tarbiyah Al-Qur'an anaknya kepada kami.</p>
             </div>
 
-            @if($testimonials->isEmpty())
-                <div class="text-center py-8">
-                    <p class="text-sm text-gray-400">Belum ada testimoni terpilih.</p>
-                </div>
-            @else
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($testimonials as $i => $test)
                         <div class="reveal reveal-delay-{{ ($i % 3) + 1 }} p-8 bg-white border border-gray-100 rounded-3xl shadow-sm hover:shadow-md hover:border-emerald-100 transition-all duration-300 relative flex flex-col justify-between group">
@@ -457,9 +463,9 @@
                         </div>
                     @endforeach
                 </div>
-            @endif
         </div>
     </section>
+    @endif
 
 
     {{-- ═══════════════════════════════════════════════════════════
@@ -663,5 +669,79 @@
             if (e.key === 'Escape') document.body.style.overflow = '';
         });
     });
+</script>
+
+{{-- Lazy 3D loader: sculta GLB via model-viewer, fallback poster → ikon --}}
+<script>
+    (function () {
+        const slots = document.querySelectorAll('.mv-slot');
+        if (!slots.length) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lowMem = (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4);
+        let webgl = false;
+        try {
+            const c = document.createElement('canvas');
+            webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
+        } catch (e) {}
+        const use3D = !reduceMotion && !lowMem && webgl;
+
+        function showPoster(slot, name) {
+            if (slot.querySelector('.mv-poster')) return;
+            const img = new Image();
+            img.src = '/models/' + name + '.png';
+            img.alt = '';
+            img.loading = 'lazy';
+            img.className = 'mv-poster';
+            img.onload = () => {
+                const fb = slot.querySelector('.mv-fallback');
+                if (fb) fb.remove();
+            };
+            slot.appendChild(img);
+        }
+
+        function activateSlot(slot) {
+            const name = slot.dataset.mv;
+            if (!name) return;
+            if (!use3D) { showPoster(slot, name); return; }
+
+            const mv = document.createElement('model-viewer');
+            mv.setAttribute('src', '/models/' + name + '.glb');
+            mv.setAttribute('poster', '/models/' + name + '.png');
+            mv.setAttribute('alt', '');
+            mv.setAttribute('aria-hidden', 'true');
+            mv.setAttribute('interaction-prompt', 'none');
+            mv.setAttribute('shadow-intensity', '0.5');
+            mv.setAttribute('shadow-softness', '0.8');
+            mv.setAttribute('environment-image', 'neutral');
+            mv.setAttribute('auto-rotate', '');
+            mv.setAttribute('auto-rotate-delay', '1500');
+            mv.setAttribute('rotation-per-second', '14deg');
+            mv.setAttribute('loading', 'lazy');
+            mv.addEventListener('error', () => { mv.remove(); showPoster(slot, name); }, { once: true });
+            mv.addEventListener('load', () => {
+                const fb = slot.querySelector('.mv-fallback');
+                if (fb) fb.remove();
+            }, { once: true });
+            slot.appendChild(mv);
+        }
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) { activateSlot(e.target); io.unobserve(e.target); }
+            });
+        }, { rootMargin: '200px' });
+        slots.forEach((s) => io.observe(s));
+
+        if (use3D) {
+            const s = document.createElement('script');
+            s.type = 'module';
+            s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+            s.onerror = () => {
+                slots.forEach((slot) => { if (!slot.querySelector('.mv-poster')) showPoster(slot, slot.dataset.mv); });
+            };
+            document.head.appendChild(s);
+        }
+    })();
 </script>
 @endsection

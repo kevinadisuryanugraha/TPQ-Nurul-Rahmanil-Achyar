@@ -27,7 +27,9 @@ class LandingSettingController extends Controller
             'no_telpon',
             'email',
             'instagram_url',
-            'facebook_url'
+            'facebook_url',
+            'psb_badge',
+            'psb_info'
         ];
 
         $settings = [];
@@ -55,8 +57,8 @@ class LandingSettingController extends Controller
             'no_wa' => 'required|string|max:20',
             'no_telpon' => 'required|string|max:20',
             'email' => 'nullable|email|max:100',
-            'instagram_url' => 'nullable|url|max:255',
-            'facebook_url' => 'nullable|url|max:255',
+            'psb_badge' => 'nullable|string|max:200',
+            'psb_info' => 'nullable|string|max:300',
             // Poin keunggulan validation
             'keunggulan_title_1' => 'required|string|max:100',
             'keunggulan_desc_1' => 'required|string|max:200',
@@ -81,7 +83,9 @@ class LandingSettingController extends Controller
             'no_telpon',
             'email',
             'instagram_url',
-            'facebook_url'
+            'facebook_url',
+            'psb_badge',
+            'psb_info'
         ];
 
         foreach ($keys as $key) {

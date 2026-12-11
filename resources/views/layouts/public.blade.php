@@ -8,6 +8,38 @@
     <!-- SEO Meta Tags -->
     <title>@yield('title') - {{ $appSettings['nama_tpq'] }}</title>
     <meta name="description" content="@yield('meta_description', $appSettings['deskripsi_tpq'])">
+    <link rel="canonical" href="{{ rtrim(url()->current(), '/') . (request()->path() === '/' ? '/' : '') }}">
+
+    <!-- Structured Data: EducationalOrganization (SEO Lokal) -->
+    @php
+        $ld = [
+            '@context' => 'https://schema.org',
+            '@type' => 'EducationalOrganization',
+            'name' => $appSettings['nama_tpq'],
+            'alternateName' => "Taman Pendidikan Al-Qur'an",
+            'description' => trim($__env->yieldContent('meta_description', $appSettings['deskripsi_tpq'])),
+            'url' => url('/'),
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => \App\Models\LandingSetting::getValue('alamat'),
+                'addressCountry' => 'ID',
+            ],
+        ];
+        if ($t = \App\Models\LandingSetting::getValue('no_telpon')) {
+            $ld['telephone'] = '+62' . preg_replace('/[^0-9]/', '', preg_replace('/^0/', '', $t));
+        }
+        if ($e = \App\Models\LandingSetting::getValue('email')) {
+            $ld['email'] = $e;
+        }
+        $sameAs = array_values(array_filter([
+            \App\Models\LandingSetting::getValue('instagram_url'),
+            \App\Models\LandingSetting::getValue('facebook_url'),
+        ]));
+        if ($sameAs) {
+            $ld['sameAs'] = $sameAs;
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -79,6 +111,32 @@
         }
         .pattern-islamic-light {
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Crect width='56' height='100' fill='none'/%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zM28 66v34' stroke='%23064e3b' stroke-width='1' fill='none' stroke-opacity='0.04'/%3E%3Cpath d='M28 0v34M0 16l28 18 28-18M0 50l28-18 28 18' stroke='%23064e3b' stroke-width='1' fill='none' stroke-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* ── Reduced Motion: matikan animasi dekoratif (WCAG 2.3.3) ── */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-spin,
+            .stat-badge,
+            .animate-check-pulse,
+            .animate-scale-in {
+                animation: none !important;
+            }
+            html.scroll-smooth {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ── 3D Model Slots (model-viewer, lazy) ────────────────── */
+        .mv-slot model-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
+            background: transparent;
+        }
+        .mv-slot img.mv-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         /* ── Hero counter animation ──────────────────────────────────── */
@@ -303,7 +361,7 @@
             </div>
 
             <!-- Footer copyright -->
-            <div class="border-t border-emerald-900/60 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-emerald-200/50">
+            <div class="border-t border-emerald-900/60 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-emerald-200/70">
                 <p>&copy; {{ date('Y') }} {{ $appSettings['nama_tpq'] }}. All rights reserved.</p>
                 <div class="flex items-center space-x-4 mt-4 md:mt-0">
                     <span>Tahun Ajaran: {{ $appSettings['tahun_ajaran'] }}</span>

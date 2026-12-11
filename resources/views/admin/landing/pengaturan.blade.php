@@ -203,6 +203,31 @@
             </div>
         </div>
 
+        <!-- 6. INFO PSB (PENDAFTARAN) -->
+        <div class="space-y-4">
+            <h4 class="text-sm font-bold text-emerald-800 border-b border-gray-100 pb-2"><i class="fa-solid fa-bullhorn mr-1.5"></i> Info PSB (Strip Hero) <span class="text-[10px] font-normal text-gray-400">— kosongkan untuk menyembunyikan strip</span></h4>
+            <div class="space-y-4">
+                <div>
+                    <label for="psb_badge" class="block text-xs font-semibold text-gray-700 mb-2">Judul Info Pendaftaran</label>
+                    <input type="text" name="psb_badge" id="psb_badge" value="{{ old('psb_badge', $settings['psb_badge'] ?? '') }}"
+                           placeholder="Contoh: PSB Gelombang I Tahun Ajaran 2026/2027 Telah Dibuka"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+                    @error('psb_badge')
+                        <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="psb_info" class="block text-xs font-semibold text-gray-700 mb-2">Detail Jadwal / Kuota</label>
+                    <textarea name="psb_info" id="psb_info" rows="2"
+                              placeholder="Contoh: Senin-Sabtu, 08.00-15.00 WIB - Tes penempatan & wawancara wali - Kuota terbatas per kelas"
+                              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs">{{ old('psb_info', $settings['psb_info'] ?? '') }}</textarea>
+                    @error('psb_info')
+                        <p class="text-[10px] text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
         <div class="border-t border-gray-100 pt-6 flex items-center justify-end">
             <button type="submit"
                     class="px-6 py-3 bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold rounded-xl shadow-md transition active:scale-[0.98] text-xs">
