@@ -26,7 +26,14 @@
             ],
         ];
         if ($t = \App\Models\LandingSetting::getValue('no_telpon')) {
-            $ld['telephone'] = '+62' . preg_replace('/[^0-9]/', '', preg_replace('/^0/', '', $t));
+            $digits = preg_replace('/[^0-9]/', '', $t);
+            if (str_starts_with($digits, '62')) {
+                $ld['telephone'] = '+' . $digits;
+            } elseif (str_starts_with($digits, '0')) {
+                $ld['telephone'] = '+62' . substr($digits, 1);
+            } else {
+                $ld['telephone'] = '+' . $digits;
+            }
         }
         if ($e = \App\Models\LandingSetting::getValue('email')) {
             $ld['email'] = $e;
