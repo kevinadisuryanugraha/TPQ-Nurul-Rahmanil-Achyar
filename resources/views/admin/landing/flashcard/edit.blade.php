@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 @section('title', 'Edit Dek Flashcard')
 @section('content')
 <div class="max-w-2xl bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">

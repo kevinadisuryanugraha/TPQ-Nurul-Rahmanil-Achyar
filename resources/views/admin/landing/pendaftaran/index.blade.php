@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 
 @section('title', 'Pendaftaran Murid Baru')
 @section('page_title', 'PSB - Pendaftaran Murid Baru')

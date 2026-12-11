@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 @section('title', 'Kelola Kartu')
 @section('page_title')
     Kelola Kartu: {{ $deck->nama }}

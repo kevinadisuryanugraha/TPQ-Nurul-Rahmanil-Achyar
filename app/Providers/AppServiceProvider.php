@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\LandingSetting;
+use App\Support\AdminPanel;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
 
         view()->composer('*', function ($view) {
+            // Tangkap switch panel (?panel=pengurus|superadmin). Harus jalan saat
+            // session sudah di-start oleh middleware (bukan di boot provider).
+            AdminPanel::handleSwitchRequest();
+
             $settings = Cache::rememberForever(self::SETTINGS_CACHE_KEY, function () {
                 $defaults = [
                     'nama_tpq' => 'TPQ Al-Istiqomah',

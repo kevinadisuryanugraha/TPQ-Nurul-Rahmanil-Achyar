@@ -165,7 +165,7 @@
 
             @if(auth()->guard('admin')->user()->isSuperadmin())
                 <div class="pt-5 mt-1 border-t border-white/8">
-                    <a href="{{ route('superadmin.dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-amber-300 font-semibold hover:bg-white/5 hover:text-amber-200 transition">
+                    <a href="{{ route('superadmin.dashboard', ['panel' => 'superadmin']) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-amber-300 font-semibold hover:bg-white/5 hover:text-amber-200 transition">
                         <i class="fa-solid fa-shield-halved w-4 text-center text-[13px]" aria-hidden="true"></i><span>Panel Superadmin</span>
                     </a>
                 </div>

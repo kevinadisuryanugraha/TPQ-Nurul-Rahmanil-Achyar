@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 
 @section('title', 'Tambah Pengurus / Pengajar')
 @section('page_title', 'CMS Landing Page - Tambah Pengurus')

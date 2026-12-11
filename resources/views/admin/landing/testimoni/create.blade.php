@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 
 @section('title', 'Tambah Testimoni')
 @section('page_title', 'CMS Landing Page - Tambah Testimoni')

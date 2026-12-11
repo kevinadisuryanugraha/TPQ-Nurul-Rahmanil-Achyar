@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 
 @section('title', 'Struktur Pengurus')
 @section('page_title', 'CMS Landing Page - Struktur Pengurus')

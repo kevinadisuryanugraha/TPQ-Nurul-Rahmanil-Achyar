@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 @section('title', 'Manajemen Flashcard')
 @section('page_title', 'Kelola Dek Flashcard')
 @section('content')

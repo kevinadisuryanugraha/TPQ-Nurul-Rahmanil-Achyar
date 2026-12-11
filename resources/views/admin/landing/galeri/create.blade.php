@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(\App\Support\AdminPanel::layout())
 
 @section('title', 'Tambah Foto Galeri')
 @section('page_title', 'CMS Landing Page - Tambah Foto')
